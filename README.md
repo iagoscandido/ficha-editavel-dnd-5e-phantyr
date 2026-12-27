@@ -33,7 +33,7 @@ Os arquivos em `js/data/` são snapshots locais do System Reference Document 5.2
 
 Classes e subclasses ficam em JSON em `js/data/classes/`: o `manifest.json` lista os pacotes e cada pacote traz as classes com mecânica (dado de vida, salvaguardas, conjuração) e os nomes das subclasses. Os nomes das 48 subclasses do Player's Handbook (2024) são uma lista manual (sem descrições nem características) e não fazem parte do SRD 5.2.
 
-Para adicionar classe ou subclasse, edite o JSON do pacote (ou crie um pacote novo e o registre no `manifest.json`) — não é preciso tocar em JavaScript. O validador em `js/classes-contract.js` descarta entrada inválida e o motivo aparece em `classes.errors` (a interface avisa no toast); as regras do contrato estão em `rules/arquitetura.md`.
+Para adicionar classe ou subclasse, edite o JSON do pacote (ou crie um pacote novo e o registre no `manifest.json`) — não é preciso tocar em JavaScript. O validador em `js/classes-contract.js` descarta entrada inválida e o motivo aparece em `classes.errors` (a interface avisa no toast); as regras do contrato (tabela campo a campo e mensagens do validador) estão em `rules/contratos.md`.
 
 A conversão fica em `js/units.js` e usa a aproximação de D&D: 5 pés = 1,5 m e 1 milha = 1,5 km, com vírgula decimal.
 
@@ -105,7 +105,7 @@ scripts/gerar-itens-srd.mjs   gera os snapshots de itens e itens mágicos a part
 tests/                testes de regras, cálculo, estado e catálogos
 package.json          só para os testes Node (`"type": "module"`, sem dependências)
 AGENTS.md             sinopse das regras para agentes de IA
-rules/                detalhes sob demanda para agentes (arquitetura, código, testes, git)
+rules/                detalhes sob demanda para agentes (arquitetura, contratos, código, testes, git)
 .github/pull_request_template.md  template de descrição de PR
 ```
 
