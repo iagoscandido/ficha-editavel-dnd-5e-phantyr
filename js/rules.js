@@ -46,11 +46,6 @@ var SKILLS = [
   { key: 'sobrevivencia', label: 'Sobrevivência', ability: 'sab' }
 ];
 
-var SKILL_LABELS = {};
-SKILLS.forEach(function (skill) {
-  SKILL_LABELS[skill.key] = skill.label;
-});
-
 // Espaços de conjurador pleno (Bardo, Clérigo, Druida, Feiticeiro, Mago).
 var FULL_CASTER_SLOTS = [
   [2],
@@ -122,7 +117,6 @@ ABILITIES,
 ABILITY_LABELS,
 PROFICIENCY_BY_LEVEL,
 SKILLS,
-SKILL_LABELS,
 FULL_CASTER_SLOTS,
 PACT_MAGIC_BY_LEVEL,
 SIZES,

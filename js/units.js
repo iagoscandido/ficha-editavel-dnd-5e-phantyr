@@ -63,7 +63,6 @@ function metricArea(shapeType, shapeSize, shapeSizeUnit) {
 
 export const units = {
   formatNumber: formatNumber,
-  metricFor: metricFor,
   annotateDistances: annotateDistances,
   metricRange: metricRange,
   metricRangePair: metricRangePair,

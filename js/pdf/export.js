@@ -303,6 +303,5 @@ async function exportPdf(state, options) {
 export {
 exportPdf,
 downloadBlob,
-slugify,
-CREATOR
+slugify
 };

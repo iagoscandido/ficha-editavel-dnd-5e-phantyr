@@ -148,7 +148,6 @@ function parseImported(text) {
 }
 
 export const state = {
-  SCHEMA_VERSION: SCHEMA_VERSION,
   STORAGE_KEY: STORAGE_KEY,
   createDefaultState: createDefaultState,
   normalize: normalize,
