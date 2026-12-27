@@ -32,7 +32,7 @@ Nunca quebrar sem pedido explícito do usuário:
 
 ## Comandos
 
-- `node --test tests/` — testes (54 casos).
+- `node --test tests/` — testes (57 casos).
 - `node scripts/gerar-magias-srd.mjs` — regenera `js/data/magias-srd-2024.js` a partir da API Open5e (não roda no app).
 - `node scripts/gerar-armas-srd.mjs` — regenera `js/data/armas-srd-2024.js` a partir da API Open5e (não roda no app).
 - `node scripts/gerar-itens-srd.mjs` — regenera `js/data/itens-srd-2024.js` e `js/data/itens-magicos-srd-2024.js` a partir da API Open5e (não roda no app).
