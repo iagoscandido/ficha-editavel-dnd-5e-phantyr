@@ -11,9 +11,11 @@ Ficha de personagem de D&D 5e (revisão 2024) editável: HTML, CSS e JavaScript 
 Nunca quebrar sem pedido explícito do usuário:
 
 - HTML/CSS/JS puros: sem build, bundler, framework ou npm em runtime.
-- O app precisa funcionar abrindo `index.html` via `file://`.
-- Scripts clássicos em IIFE pendurados em `window.Ficha`; proibido módulo ES (`import`/`export`) no código do app.
-- Única dependência: `vendor/pdf-lib.min.js` (1.17.1, MIT).
+- O app roda em módulos ES nativos (`import`/`export`), servidos por HTTP; abrir `index.html` via `file://` não é suportado pelo navegador.
+- Um único ponto de entrada de módulo: `<script type="module" src="js/app.js">`; o resto do grafo vem por `import`.
+- `vendor/pdf-lib.min.js` (1.17.1, MIT) continua script clássico, acessado pelo global `PDFLib`.
+- `package.json` existe só para os testes Node (`"type": "module"`, sem dependências).
+- Somente o proprietário do projeto decide sobre recursos do projeto (código, dados e catálogos); mudanças entram por branch + PR aprovada por ele.
 - Interface, PDF, README, commits e PRs em pt-BR.
 - O estado guarda apenas entradas; calculados são derivados (exceções: `combat.pvMaxManual`, `combat.ac`, `spells.cdManual`, `combat.iniciativaExtra`).
 - No PDF, todo campo é AcroForm editável, com nome único e estável.
@@ -25,7 +27,7 @@ Nunca quebrar sem pedido explícito do usuário:
 - Mudar o schema ou a estrutura do `localStorage`.
 - Alterar regras 2024 de cálculo.
 - Redesenhar o tema visual.
-- Apagar arquivos ou funções públicas (`Ficha.*`).
+- Apagar arquivos ou exports públicos dos módulos.
 
 ## Comandos
 
@@ -34,12 +36,12 @@ Nunca quebrar sem pedido explícito do usuário:
 - `node scripts/gerar-armas-srd.mjs` — regenera `js/data/armas-srd-2024.js` a partir da API Open5e (não roda no app).
 - `node scripts/gerar-itens-srd.mjs` — regenera `js/data/itens-srd-2024.js` e `js/data/itens-magicos-srd-2024.js` a partir da API Open5e (não roda no app).
 - `node --check <arquivo>` — checagem de sintaxe.
-- Abrir `index.html` no browser integrado para conferir a interface.
+- `python3 -m http.server 8000` na raiz — servidor local para conferir a interface em `http://localhost:8000` (módulos ES exigem HTTP).
 
 ## Verificação antes de concluir
 
 1. `node --test tests/` passando, com teste novo ou ajustado para toda mudança de regra, cálculo, estado ou PDF.
-2. Interface conferida no browser integrado, sem erros de console.
+2. Interface conferida no browser (servidor local), sem erros de console.
 3. Se a mudança tocar em `js/pdf/` ou em campos do PDF: gerar o PDF e conferir com `pdfinfo`/`pdftoppm` e reabrindo os campos com pdf-lib.
 
 ## Git e PR

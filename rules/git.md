@@ -6,6 +6,7 @@
 - Prefixos: `feat/` (funcionalidade), `fix/` (correção), `docs/` (documentação), `refactor/`, `test/`.
 - Nome curto em kebab-case, ex.: `feat/maestria-armas`, `fix/salvaguarda-morte`, `docs/agents-md`.
 - Nunca commitar direto na `main` nem fazer push direto nela. O merge do PR é feito pelo usuário.
+- Somente o proprietário do projeto decide sobre recursos do projeto (código, dados e catálogos); nada de recurso novo entra sem PR aprovado por ele.
 
 ## Commits
 

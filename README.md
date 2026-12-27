@@ -6,7 +6,13 @@ Criado por **Iago da Silva Cândido** — [GitHub](https://github.com/iagoscandi
 
 ## Como usar
 
-Abra `index.html` diretamente no navegador (funciona via `file://`, sem servidor e sem build).
+O app usa módulos ES nativos, então precisa ser servido por HTTP (um servidor de arquivos estáticos resolve; sem build e sem npm em runtime):
+
+```sh
+python3 -m http.server 8000
+```
+
+Depois abra `http://localhost:8000`. Em hospedagem estática (ex.: Vercel) basta publicar a pasta do projeto. Abrir `index.html` direto do disco (`file://`) não funciona, porque navegadores bloqueiam `import` entre arquivos locais.
 
 - As 8 abas cobrem Identidade, Atributos, Perícias, Magias, Ataques, Características, Inventário e Anotações.
 - Cálculos derivados (modificadores, proficiência, salvaguardas, perícias, iniciativa, Percepção Passiva, CD/ataque de magia, PV e carga) são atualizados a cada digitação; os campos calculados que também podem ser sobrescritos (CA, PV máximos, CD de magia) têm valor automático quando deixados em branco.
@@ -37,7 +43,7 @@ node scripts/gerar-armas-srd.mjs
 node scripts/gerar-itens-srd.mjs
 ```
 
-Os arquivos gerados são scripts clássicos que registram os dados em `window.Ficha`, porque `fetch` de arquivos locais não funciona via `file://`.
+Os arquivos gerados são módulos ES (`export const SRD_...`) importados pelos catálogos; não há `fetch` em runtime.
 
 ## PDF editável
 
@@ -91,16 +97,19 @@ scripts/gerar-magias-srd.mjs  gera o snapshot de magias a partir da API Open5e
 scripts/gerar-armas-srd.mjs   gera o snapshot de armas a partir da API Open5e
 scripts/gerar-itens-srd.mjs   gera os snapshots de itens e itens mágicos a partir da API Open5e
 tests/                testes de regras, cálculo, estado e catálogos
+package.json          só para os testes Node (`"type": "module"`, sem dependências)
 AGENTS.md             sinopse das regras para agentes de IA
 rules/                detalhes sob demanda para agentes (arquitetura, código, testes, git)
 .github/pull_request_template.md  template de descrição de PR
 ```
 
-Scripts são IIFEs clássicos (sem módulos ES) para funcionar em `file://`.
+`index.html` carrega `vendor/pdf-lib.min.js` como script clássico (global `PDFLib`) e, depois, um único `<script type="module" src="js/app.js">`; o resto do grafo de módulos é resolvido pelo navegador por `import`/`export`. Os testes Node importam os mesmos arquivos direto, sem `vm`.
 
 ## Para agentes de IA
 
 Leia `AGENTS.md` antes de alterar o projeto; os detalhes por tema ficam em `rules/` e são lidos quando o assunto aparece.
+
+Somente o proprietário do projeto decide sobre os recursos do projeto (código, dados e catálogos): qualquer mudança entra por branch e PR aprovados por ele.
 
 ## Créditos
 

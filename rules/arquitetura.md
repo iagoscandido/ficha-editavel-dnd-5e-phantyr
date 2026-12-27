@@ -3,8 +3,9 @@
 ## Mapa de arquivos
 
 ```text
-index.html            marcação das abas e botões; carrega os scripts nesta ordem:
-                      vendor/pdf-lib.min.js → rules → calc → state → units → data/magias-srd-2024 → spells-catalog → data/armas-srd-2024 → weapons-catalog → data/itens-srd-2024 → data/itens-magicos-srd-2024 → items-catalog → data/subclasses-phb-2024 → subclasses → ui → pdf/draw → pdf/compose → pdf/sections → pdf/export → app
+index.html            marcação das abas e botões; carrega vendor/pdf-lib.min.js (clássico, global
+                      PDFLib) e um único <script type="module" src="js/app.js">; o resto do grafo
+                      de módulos é resolvido pelo navegador por import/export
 css/tokens.css        cores, fontes e espaçamentos (tema pergaminho)
 css/base.css          reset, tipografia e campos
 css/layout.css        abas, cards, grades, tabelas, listas, rodapé, responsivo
@@ -12,14 +13,14 @@ js/rules.js           tabelas das regras 2024
 js/calc.js            cálculos puros
 js/state.js           estado padrão, normalização, localStorage e JSON
 js/units.js           conversões puras de distância (pés/milhas → metros/quilômetros)
-js/data/magias-srd-2024.js  snapshot gerado das 339 magias do SRD 2024 (script IIFE, não JSON)
+js/data/magias-srd-2024.js  snapshot gerado das 339 magias do SRD 2024 (módulo ES, não JSON)
 js/spells-catalog.js  busca/consulta pura no catálogo (byName, byLevel, search, components, metricRange, metricArea)
-js/data/armas-srd-2024.js   snapshot gerado das 38 armas do SRD 2024 (script IIFE, não JSON)
+js/data/armas-srd-2024.js   snapshot gerado das 38 armas do SRD 2024 (módulo ES, não JSON)
 js/weapons-catalog.js busca/consulta pura no catálogo de armas (byName, search, attackDefaults, rangeText, summary)
-js/data/itens-srd-2024.js   snapshot gerado dos 203 itens comuns do SRD 2024 (script IIFE, não JSON)
-js/data/itens-magicos-srd-2024.js snapshot gerado dos 760 itens mágicos do SRD 2024 (script IIFE, não JSON)
+js/data/itens-srd-2024.js   snapshot gerado dos 203 itens comuns do SRD 2024 (módulo ES, não JSON)
+js/data/itens-magicos-srd-2024.js snapshot gerado dos 760 itens mágicos do SRD 2024 (módulo ES, não JSON)
 js/items-catalog.js   busca/consulta pura do catálogo de itens (byName, search, notes, facts, costText, weightText)
-js/data/subclasses-phb-2024.js lista manual de nomes das 48 subclasses do PHB 2024 por classe (script IIFE, sem descrições)
+js/data/subclasses-phb-2024.js lista manual de nomes das 48 subclasses do PHB 2024 por classe (módulo ES, sem descrições)
 js/subclasses.js      consulta pura das subclasses por classe (forClass, has, normalize, CUSTOM_VALUE)
 js/ui.js              renderização das listas/selects/abas e atualização dos valores derivados
 js/app.js             eventos, formulário, presets de classe e fluxo da interface
@@ -36,20 +37,22 @@ tests/weapons-catalog.test.mjs testes do snapshot e da busca de armas
 tests/items-catalog.test.mjs  testes dos snapshots de itens, notas e fatos do painel
 tests/subclasses.test.mjs     testes da lista de subclasses do PHB 2024 por classe
 vendor/               pdf-lib 1.17.1
+package.json        só para os testes Node ("type": "module", sem dependências)
 ```
 
-Todos os scripts do app são IIFEs no formato:
+Todos os arquivos do app são módulos ES: importam o que precisam e exportam a API pública.
 
 ```js
-(function (root) {
-  'use strict';
-  var Ficha = (root.Ficha = root.Ficha || {});
-  // ...
-  Ficha.calc = { /* API pública */ };
-})(typeof window !== 'undefined' ? window : globalThis);
+import * as rules from './rules.js';
+
+export const calc = {
+  // API pública
+};
 ```
 
-O `globalThis` permite carregar os mesmos arquivos no Node via `vm.runInThisContext` nos testes.
+Não há `window.Ficha` nem IIFE. Os mesmos arquivos são importados direto nos testes Node (`package.json` com `"type": "module"`), sem `vm`.
+
+`vendor/pdf-lib.min.js` é a única exceção: script clássico que expõe o global `PDFLib`, lido por `js/pdf/draw.js` e `js/pdf/export.js` via `globalThis.PDFLib`.
 
 ## Estado (`js/state.js`)
 
@@ -65,10 +68,10 @@ O `globalThis` permite carregar os mesmos arquivos no Node via `vm.runInThisCont
 - `rules`: `ABILITIES`, `ABILITY_LABELS`, `PROFICIENCY_BY_LEVEL`, `SKILLS` (18 perícias), `FULL_CASTER_SLOTS`, `PACT_MAGIC_BY_LEVEL`, `CLASSES`/`CLASS_BY_KEY` (12 classes com `hitDie`, `saves`, `spellAbility`, `caster`: `full`, `half` ou `pact`), `SIZES`, `ALIGNMENTS`, `COINS_PER_POUND` (50).
 - `calc`: `toNumber`, `clamp`, `formatModifier`, `abilityModifier`, `proficiencyBonus`, `halfCasterLevel`, `spellSlotsFor`, `pactMagicFor`, `savingThrowBonus`, `skillBonus`, `initiative`, `passivePerception`, `suggestedArmorClass`, `armorClass`, `averageHitPoints`, `maxHitPoints`, `spellcasting`, `carryingCapacity`, `currentWeight`.
 - Trocar a classe no app aplica o preset (salvaguardas, atributo de conjuração, espaços zerados e recalculados). Trocar o nível recalcula os espaços preservando os gastos.
-- Subclasse usa `Ficha.subclasses` (lista manual de nomes do PHB 2024 em `js/data/subclasses-phb-2024.js`, 4 por classe, sem descrições nem características; não é SRD). `ui.renderSubclass` monta o select fechado `#f-subclasse` com as subclasses da classe + `Outra (texto livre)` (`#f-subclasse-outra`, com `data-path="identity.subclasse"`); sem classe o select fica desabilitado. `app.handleSubclassSelect` grava o nome no estado e mostra/esconde o texto livre. Valor fora da lista da classe (homebrew, ficha antiga ou troca de classe) cai em `Outra` preservando o texto; o estado continua sendo `identity.subclasse` string. Características seguem texto livre. Magias continuam sendo só nomes no estado; o catálogo local do SRD 2024 (`Ficha.spellsCatalog`) oferece sugestões por círculo e um painel de detalhes em inglês, sem alterar o schema. O snapshot de `js/data/magias-srd-2024.js` é gerado por `scripts/gerar-magias-srd.mjs` a partir da API Open5e (CC-BY 4.0) e vira script IIFE porque `fetch` local não funciona em `file://`.
-- Ataques usam o mesmo padrão: `Ficha.weaponsCatalog` lê `js/data/armas-srd-2024.js` (gerado por `scripts/gerar-armas-srd.mjs`) e preenche `dano`, `tipo`, `propriedades` e `maestria` quando o nome bate com uma arma; o `bonus` fica manual. Texto livre apenas oculta o painel, sem apagar campos. `ui.renderWeaponDetail`/`ui.syncAttackFields` cuidam da exibição e `app.applyWeaponDefaults` do preenchimento.
-- Inventário segue o mesmo padrão: `Ficha.itemsCatalog` junta `js/data/itens-srd-2024.js` (203 comuns) e `js/data/itens-magicos-srd-2024.js` (760 mágicos), ambos gerados por `scripts/gerar-itens-srd.mjs`. Quando `inventory[i].nome` bate com um item, `app.applyItemDefaults` preenche `peso` (unitário) e `notas` (resumo: categoria, raridade, sintonização, custo; custo fracionário em sp/pc); `qtd` fica manual. `ui.renderItemDetail` monta o painel com `itemsCatalog.facts` (inclui dano/propriedades de arma e CA/tipo de armadura). Listas usam `<datalist>` fora do container (`weapon-options`, `item-options`).
-- Conversões métricas ficam em `Ficha.units` (5 pés = 1,5 m; 1 milha = 1,5 km; vírgula decimal): `metricFor`, `metricRange`/`annotateDistances` (`30 feet)` vira `30 feet / 9 m)`), `metricRangePair` (`150/600 feet (45/180 m)`) e `metricArea` (`Sphere · 20 feet (6 m)`). `spellsCatalog` e `weaponsCatalog` delegam para `units`. A descrição longa das magias em inglês não é alterada.
+- Subclasse usa `subclasses` (`js/subclasses.js`) (lista manual de nomes do PHB 2024 em `js/data/subclasses-phb-2024.js`, 4 por classe, sem descrições nem características; não é SRD). `ui.renderSubclass` monta o select fechado `#f-subclasse` com as subclasses da classe + `Outra (texto livre)` (`#f-subclasse-outra`, com `data-path="identity.subclasse"`); sem classe o select fica desabilitado. `app.handleSubclassSelect` grava o nome no estado e mostra/esconde o texto livre. Valor fora da lista da classe (homebrew, ficha antiga ou troca de classe) cai em `Outra` preservando o texto; o estado continua sendo `identity.subclasse` string. Características seguem texto livre. Magias continuam sendo só nomes no estado; o catálogo local do SRD 2024 (`spellsCatalog`) oferece sugestões por círculo e um painel de detalhes em inglês, sem alterar o schema. O snapshot de `js/data/magias-srd-2024.js` é gerado por `scripts/gerar-magias-srd.mjs` a partir da API Open5e (CC-BY 4.0) e vira módulo ES com `export const`, importado por `js/spells-catalog.js` (não há `fetch` em runtime).
+- Ataques usam o mesmo padrão: `weaponsCatalog` lê `js/data/armas-srd-2024.js` (gerado por `scripts/gerar-armas-srd.mjs`) e preenche `dano`, `tipo`, `propriedades` e `maestria` quando o nome bate com uma arma; o `bonus` fica manual. Texto livre apenas oculta o painel, sem apagar campos. `ui.renderWeaponDetail`/`ui.syncAttackFields` cuidam da exibição e `app.applyWeaponDefaults` do preenchimento.
+- Inventário segue o mesmo padrão: `itemsCatalog` junta `js/data/itens-srd-2024.js` (203 comuns) e `js/data/itens-magicos-srd-2024.js` (760 mágicos), ambos gerados por `scripts/gerar-itens-srd.mjs`. Quando `inventory[i].nome` bate com um item, `app.applyItemDefaults` preenche `peso` (unitário) e `notas` (resumo: categoria, raridade, sintonização, custo; custo fracionário em sp/pc); `qtd` fica manual. `ui.renderItemDetail` monta o painel com `itemsCatalog.facts` (inclui dano/propriedades de arma e CA/tipo de armadura). Listas usam `<datalist>` fora do container (`weapon-options`, `item-options`).
+- Conversões métricas ficam em `units` (`js/units.js`) (5 pés = 1,5 m; 1 milha = 1,5 km; vírgula decimal): `metricFor`, `metricRange`/`annotateDistances` (`30 feet)` vira `30 feet / 9 m)`), `metricRangePair` (`150/600 feet (45/180 m)`) e `metricArea` (`Sphere · 20 feet (6 m)`). `spellsCatalog` e `weaponsCatalog` delegam para `units`. A descrição longa das magias em inglês não é alterada.
 
 ## Fluxo da interface
 
@@ -88,7 +91,7 @@ Pipeline: `sections` monta blocos → `compose` pagina → `export` cria o docum
 - Fontes: Times (corpo), Helvetica (rótulos). Em `textField`, sempre `addToPage` antes de `setFontSize`/`setText`, porque a entrada `/DA` precisa existir.
 - Nomes de campo usam pontos e prefixo por seção (`identidade.*`, `atributos.<attr>.*`, `pericias.<skill>.*`, `magias.circuloN.*`, `magias.truque.nN`, `ataques.linhaN.*`, `caracteristicas.descricao.N`, `inventario.linhaN.*`, `moedas.*`, `anotacoes.*`, `combate.*`). Garanta que cada nome apareça uma única vez no documento.
 - Rodapé em todas as páginas: crédito ao criador com links clicáveis (`/Link` + URI), regras e "Página X de Y". `export.CREATOR` guarda nome, GitHub, LinkedIn e e-mail.
-- Para incluir uma nova seção no PDF: criar o builder em `sections.js`, registrá-lo em `BUILDERS`, carregar o script em `index.html` e cobrir com a verificação de PDF.
+- Para incluir uma nova seção no PDF: criar o builder em `sections.js`, registrá-lo em `BUILDERS` e cobrir com a verificação de PDF (o grafo de módulos é resolvido por `import`; não há lista de scripts em `index.html`).
 
 ## Ao adicionar um campo ou aba
 
