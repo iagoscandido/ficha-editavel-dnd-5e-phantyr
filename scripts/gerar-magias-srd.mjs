@@ -111,16 +111,12 @@ function buildFile(spells, documentMeta) {
     ' * Fonte: ' + meta.sourceUrl,
     ' * Obtido via API ' + meta.api + ' — ' + meta.via + '.',
     ' * Gerado por scripts/gerar-magias-srd.mjs em ' + meta.generatedAt + ' (resumo ' + meta.digest + '). Não edite manualmente.',
-    ' * Formato: script clássico IIFE para funcionar via file://, sem fetch.',
+    ' * Formato: módulo ES (export) consumido pelos catálogos.',
     ' */',
-    '(function (root) {',
-    "  'use strict';",
-    '  var Ficha = (root.Ficha = root.Ficha || {});',
-    '  Ficha.SRD_SPELLS_META = ' + JSON.stringify(meta) + ';',
-    '  Ficha.SRD_SPELLS = [',
-    spells.map((spell) => '    ' + JSON.stringify(spell)).join(',\n'),
-    '  ];',
-    "})(typeof window !== 'undefined' ? window : globalThis);",
+    'export const SRD_SPELLS_META = ' + JSON.stringify(meta) + ';',
+    'export const SRD_SPELLS = [',
+    spells.map((spell) => '  ' + JSON.stringify(spell)).join(',\n'),
+    '];',
     ''
   ];
   return lines.join('\n');

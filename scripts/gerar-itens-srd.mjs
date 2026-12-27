@@ -122,16 +122,12 @@ function buildFile({ items, documentMeta, endpoint, constantName, label }) {
     ' * Fonte: ' + meta.sourceUrl,
     ' * Obtido via API ' + meta.api + ' — ' + meta.via + '.',
     ' * Gerado por scripts/gerar-itens-srd.mjs em ' + meta.generatedAt + ' (resumo ' + meta.digest + '). Não edite manualmente.',
-    ' * Formato: script clássico IIFE para funcionar via file://, sem fetch.',
+    ' * Formato: módulo ES (export) consumido pelos catálogos.',
     ' */',
-    '(function (root) {',
-    "  'use strict';",
-    '  var Ficha = (root.Ficha = root.Ficha || {});',
-    '  Ficha.' + constantName + '_META = ' + JSON.stringify(meta) + ';',
-    '  Ficha.' + constantName + ' = [',
-    items.map((item) => '    ' + JSON.stringify(item)).join(',\n'),
-    '  ];',
-    "})(typeof window !== 'undefined' ? window : globalThis);",
+    'export const ' + constantName + '_META = ' + JSON.stringify(meta) + ';',
+    'export const ' + constantName + ' = [',
+    items.map((item) => '  ' + JSON.stringify(item)).join(',\n'),
+    '];',
     ''
   ];
   return lines.join('\n');

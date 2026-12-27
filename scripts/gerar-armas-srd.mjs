@@ -93,16 +93,12 @@ function buildFile(weapons, documentMeta) {
     ' * Fonte: ' + meta.sourceUrl,
     ' * Obtido via API ' + meta.api + ' — ' + meta.via + '.',
     ' * Gerado por scripts/gerar-armas-srd.mjs em ' + meta.generatedAt + ' (resumo ' + meta.digest + '). Não edite manualmente.',
-    ' * Formato: script clássico IIFE para funcionar via file://, sem fetch.',
+    ' * Formato: módulo ES (export) consumido pelos catálogos.',
     ' */',
-    '(function (root) {',
-    "  'use strict';",
-    '  var Ficha = (root.Ficha = root.Ficha || {});',
-    '  Ficha.SRD_WEAPONS_META = ' + JSON.stringify(meta) + ';',
-    '  Ficha.SRD_WEAPONS = [',
-    weapons.map((weapon) => '    ' + JSON.stringify(weapon)).join(',\n'),
-    '  ];',
-    "})(typeof window !== 'undefined' ? window : globalThis);",
+    'export const SRD_WEAPONS_META = ' + JSON.stringify(meta) + ';',
+    'export const SRD_WEAPONS = [',
+    weapons.map((weapon) => '  ' + JSON.stringify(weapon)).join(',\n'),
+    '];',
     ''
   ];
   return lines.join('\n');
