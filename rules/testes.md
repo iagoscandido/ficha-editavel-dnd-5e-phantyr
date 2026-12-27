@@ -6,7 +6,8 @@
 - `tests/calc.test.mjs` carrega `js/rules.js`, `js/calc.js` e `js/state.js` com `vm.runInThisContext` (por isso as IIFEs usam `globalThis`). Se testar um arquivo novo, inclua-o nessa lista.
 - `tests/spells-catalog.test.mjs` carrega `js/units.js`, `js/data/magias-srd-2024.js` e `js/spells-catalog.js`; cobre integridade do snapshot (339 magias, nomes únicos, metadados CC-BY), `byName`, `byLevel`, `search`, formatação de componentes/rótulos e conversões métricas (`metricRange`, `metricArea`, `annotateDistances`).
 - `tests/weapons-catalog.test.mjs` carrega `js/units.js`, `js/data/armas-srd-2024.js` e `js/weapons-catalog.js`; cobre o snapshot (38 armas), `byName`, `search`, `attackDefaults` (propriedades com detalhes e maestria separada), `rangeText` com metros, `weaponClass` e rótulos.
-- Cobertura atual: modificadores, bônus de proficiência, 18 perícias, salvaguardas, espaços (pleno, parcial, pacto), iniciativa, Percepção Passiva, CA, PV, carga, normalização/merge do estado, serialização/importação e catálogos de magias e armas.
+- `tests/items-catalog.test.mjs` carrega `js/units.js`, os dois snapshots de itens e `js/items-catalog.js`; cobre 203 + 760 itens únicos, metadados, `byName`, `search`, notas (custo em gp/sp/pc, raridade, sintonização), peso, fatos de arma/armadura e rótulos.
+- Cobertura atual: modificadores, bônus de proficiência, 18 perícias, salvaguardas, espaços (pleno, parcial, pacto), iniciativa, Percepção Passiva, CA, PV, carga, normalização/merge do estado, serialização/importação e catálogos de magias, armas e itens.
 - Toda mudança em regra, cálculo, normalização, serialização ou PDF precisa de teste novo ou ajustado. Cubra casos de borda (vazio, `null`, texto, nível fora de 1–20, valores negativos).
 - Para PDF, teste o que for puro (por exemplo, `slugify`, `sanitize`, `wrapText`) carregando os scripts via `vm`; a conferência visual fica na verificação manual abaixo.
 
