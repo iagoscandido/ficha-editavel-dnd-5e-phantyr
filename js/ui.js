@@ -170,7 +170,7 @@
   function weaponDatalist() {
     var catalog = Ficha.weaponsCatalog;
     var options = catalog ? catalog.all().map(function (weapon) {
-      return '<option value="' + escapeHtml(weapon.name) + '" label="' + escapeHtml(catalog.summary(weapon)) + '"></option>';
+      return '<option value="' + escapeHtml(weapon.name) + '" label="' + escapeHtml(catalog.optionLabel(weapon)) + '"></option>';
     }).join('') : '';
     return '<datalist id="weapon-options" data-weapon-options="true">' + options + '</datalist>';
   }
@@ -225,7 +225,7 @@
   function itemDatalist() {
     var catalog = Ficha.itemsCatalog;
     var options = catalog ? catalog.all().map(function (item) {
-      return '<option value="' + escapeHtml(item.name) + '" label="' + escapeHtml(catalog.summary(item)) + '"></option>';
+      return '<option value="' + escapeHtml(item.name) + '" label="' + escapeHtml(catalog.optionLabel(item)) + '"></option>';
     }).join('') : '';
     return '<datalist id="item-options" data-item-options="true">' + options + '</datalist>';
   }
@@ -346,8 +346,7 @@
     var level = listName === 'truques' ? 0 : calc.toNumber(listName.split('-')[1], 0);
     var spells = catalog ? catalog.byLevel(level) : [];
     var options = spells.map(function (spell) {
-      var label = [catalog.formatLevel(spell.level), spell.school].concat(spell.classes || []).filter(Boolean).join(' · ');
-      return '<option value="' + escapeHtml(spell.name) + '" label="' + escapeHtml(label) + '"></option>';
+      return '<option value="' + escapeHtml(spell.name) + '" label="' + escapeHtml(catalog.optionLabel(spell)) + '"></option>';
     }).join('');
     return '<datalist id="spell-options-' + listName + '" data-spell-options="' + listName + '">' + options + '</datalist>';
   }
