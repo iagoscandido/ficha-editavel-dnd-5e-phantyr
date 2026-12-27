@@ -4,7 +4,7 @@ Sinopse das regras deste projeto. Os detalhes vivem em `rules/` e são lidos sob
 
 ## Projeto
 
-Ficha de personagem de D&D 5e (revisão 2024) editável: HTML, CSS e JavaScript puros, sem build, com visual de pergaminho e interface em pt-BR, com catálogos locais de magias, armas e itens do SRD 2024 (Open5e). Tem 8 abas (Identidade, Atributos, Perícias, Magias, Ataques, Características, Inventário, Anotações), cálculos automáticos, autosave em `localStorage` (`ficha-dnd-5e:v1`, schema 1), export/import JSON e exportação em PDF AcroForm editável (completo ou só a aba ativa). Uso em `README.md`.
+Ficha de personagem de D&D 5e (revisão 2024) editável: HTML, CSS e JavaScript puros, sem build, com visual de pergaminho e interface em pt-BR, com catálogos locais de magias, armas e itens do SRD 2024 (Open5e) e lista de subclasses do PHB 2024 por classe. Tem 8 abas (Identidade, Atributos, Perícias, Magias, Ataques, Características, Inventário, Anotações), cálculos automáticos, autosave em `localStorage` (`ficha-dnd-5e:v1`, schema 1), export/import JSON e exportação em PDF AcroForm editável (completo ou só a aba ativa). Uso em `README.md`.
 
 ## Invariantes
 
@@ -29,7 +29,7 @@ Nunca quebrar sem pedido explícito do usuário:
 
 ## Comandos
 
-- `node --test tests/` — testes (39 casos).
+- `node --test tests/` — testes (44 casos).
 - `node scripts/gerar-magias-srd.mjs` — regenera `js/data/magias-srd-2024.js` a partir da API Open5e (não roda no app).
 - `node scripts/gerar-armas-srd.mjs` — regenera `js/data/armas-srd-2024.js` a partir da API Open5e (não roda no app).
 - `node scripts/gerar-itens-srd.mjs` — regenera `js/data/itens-srd-2024.js` e `js/data/itens-magicos-srd-2024.js` a partir da API Open5e (não roda no app).
