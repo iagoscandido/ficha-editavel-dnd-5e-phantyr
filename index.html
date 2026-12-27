@@ -66,7 +66,8 @@
             </div>
             <div class="field">
               <label for="f-subclasse">Subclasse</label>
-              <input id="f-subclasse" class="input" type="text" data-path="identity.subclasse" autocomplete="off">
+              <select id="f-subclasse" class="select" data-subclass-select></select>
+              <input id="f-subclasse-outra" class="input" type="text" data-path="identity.subclasse" autocomplete="off" placeholder="Digite a subclasse" aria-label="Outra subclasse (texto livre)" hidden>
             </div>
             <div class="field">
               <label for="f-especie">Espécie</label>
@@ -477,6 +478,8 @@
   <script src="js/data/itens-srd-2024.js"></script>
   <script src="js/data/itens-magicos-srd-2024.js"></script>
   <script src="js/items-catalog.js"></script>
+  <script src="js/data/subclasses-phb-2024.js"></script>
+  <script src="js/subclasses.js"></script>
   <script src="js/ui.js"></script>
   <script src="js/pdf/draw.js"></script>
   <script src="js/pdf/compose.js"></script>

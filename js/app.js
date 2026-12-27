@@ -104,6 +104,22 @@
     }
   }
 
+  function handleSubclassSelect(element) {
+    var custom = query('#f-subclasse-outra');
+    var catalog = Ficha.subclasses;
+    if (!custom || !catalog) return;
+    if (element.value === catalog.CUSTOM_VALUE) {
+      state.identity.subclasse = '';
+      custom.value = '';
+      custom.hidden = false;
+      custom.focus();
+      return;
+    }
+    state.identity.subclasse = element.value;
+    custom.value = '';
+    custom.hidden = true;
+  }
+
   function handleSpellLine(listName, index, value) {
     if (listName === 'truques') {
       state.spells.truques[index] = value;
@@ -183,6 +199,8 @@
 
     if (data.path) {
       handlePathField(target);
+    } else if (data.subclassSelect !== undefined) {
+      handleSubclassSelect(target);
     } else if (data.list) {
       handleListField(target);
     } else if (data.circleMax) {

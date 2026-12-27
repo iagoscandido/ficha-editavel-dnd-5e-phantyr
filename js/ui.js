@@ -432,6 +432,40 @@
   // Preenchimento e sincronização
   // ---------------------------------------------------------------------------
 
+  function renderSubclass(state) {
+    var select = query('[data-subclass-select]');
+    var custom = query('#f-subclasse-outra');
+    if (!select || !custom) return;
+    var catalog = Ficha.subclasses;
+    var customValue = catalog ? catalog.CUSTOM_VALUE : '__outra__';
+    var classKey = state.identity.classe || '';
+    var value = state.identity.subclasse || '';
+
+    if (!classKey) {
+      select.innerHTML = '<option value="">Escolha a classe primeiro</option>';
+      select.disabled = true;
+      select.value = '';
+      custom.hidden = !value;
+      custom.value = value;
+      return;
+    }
+
+    var options = catalog ? catalog.forClass(classKey) : [];
+    var html = '<option value="">— Selecione —</option>';
+    options.forEach(function (name) {
+      html += '<option value="' + escapeHtml(name) + '">' + escapeHtml(name) + '</option>';
+    });
+    html += '<option value="' + customValue + '">Outra (texto livre)</option>';
+    select.innerHTML = html;
+    select.disabled = false;
+
+    var isCatalog = options.indexOf(value) !== -1;
+    var isCustom = Boolean(value) && !isCatalog;
+    select.value = isCustom ? customValue : (isCatalog ? value : '');
+    custom.hidden = !isCustom;
+    custom.value = isCustom ? value : '';
+  }
+
   function fillForm(state) {
     queryAll('[data-path]').forEach(function (element) {
       var value = getPath(state, element.dataset.path);
@@ -442,6 +476,7 @@
       }
     });
 
+    renderSubclass(state);
     renderSkills();
     syncSkills(state);
     renderList(state, 'attacks');
@@ -653,6 +688,7 @@
     TAB_KEYS: TAB_KEYS,
     CIRCLES: CIRCLES,
     populateSelects: populateSelects,
+    renderSubclass: renderSubclass,
     renderSkills: renderSkills,
     renderList: renderList,
     renderWeaponDetail: renderWeaponDetail,
