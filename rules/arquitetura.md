@@ -25,7 +25,7 @@ js/data/classes/srd-2024.json    as 12 classes com mecânica e as 48 subclasses 
 js/classes-contract.js contrato de uma classe: validateClassEntry (puro)
 js/classes-catalog.js  validateClassPack + createCatalog (puros)
 js/classes-loader.js   loadClassesCatalog(root): fetch do manifesto e dos pacotes
-js/classes-store.js    catálogo em uso (setCatalog/getCatalog + consultas)
+js/classes-store.js    catálogo em uso pela aplicação (setCatalog + consultas; erros de validação ficam no catálogo, não no store)
 js/ui.js              renderização das listas/selects/abas e atualização dos valores derivados
 js/app.js             eventos, formulário, presets de classe e fluxo da interface
 js/pdf/draw.js        constantes A4, paleta, sanitização WinAnsi e quebra de texto

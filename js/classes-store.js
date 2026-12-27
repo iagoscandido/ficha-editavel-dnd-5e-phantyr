@@ -14,8 +14,6 @@ export function setCatalog(catalog) {
 
 export const classes = {
   CUSTOM_VALUE: current.CUSTOM_VALUE,
-  get meta() { return current.meta; },
-  get errors() { return current.errors; },
   all: function () { return current.all(); },
   classes: function () { return current.classes(); },
   byKey: function (key) { return current.byKey(key); },
