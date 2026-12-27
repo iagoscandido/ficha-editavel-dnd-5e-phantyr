@@ -1,18 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
-import { fileURLToPath } from 'node:url';
-import { dirname, join } from 'node:path';
-import vm from 'node:vm';
-
-const rootDir = join(dirname(fileURLToPath(import.meta.url)), '..');
-
-for (const file of ['js/units.js', 'js/data/armas-srd-2024.js', 'js/weapons-catalog.js']) {
-  const code = readFileSync(join(rootDir, file), 'utf8');
-  vm.runInThisContext(code, { filename: file });
-}
-
-const { weaponsCatalog, units, SRD_WEAPONS_META } = globalThis.Ficha;
+import { weaponsCatalog } from '../js/weapons-catalog.js';
+import { units } from '../js/units.js';
+import { SRD_WEAPONS_META } from '../js/data/armas-srd-2024.js';
 
 test('snapshot do SRD 2024 carrega armas únicas com metadados CC-BY', () => {
   const weapons = weaponsCatalog.all();

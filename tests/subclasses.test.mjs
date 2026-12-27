@@ -1,18 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
-import { fileURLToPath } from 'node:url';
-import { dirname, join } from 'node:path';
-import vm from 'node:vm';
-
-const rootDir = join(dirname(fileURLToPath(import.meta.url)), '..');
-
-for (const file of ['js/data/subclasses-phb-2024.js', 'js/subclasses.js']) {
-  const code = readFileSync(join(rootDir, file), 'utf8');
-  vm.runInThisContext(code, { filename: file });
-}
-
-const { subclasses, SUBCLASSES_PHB_2024, SUBCLASSES_PHB_2024_META } = globalThis.Ficha;
+import { subclasses } from '../js/subclasses.js';
+import { SUBCLASSES_PHB_2024, SUBCLASSES_PHB_2024_META } from '../js/data/subclasses-phb-2024.js';
 
 test('lista do PHB 2024 cobre as 12 classes com 4 subclasses cada e nomes únicos', () => {
   assert.deepEqual(subclasses.classes().sort(), [
