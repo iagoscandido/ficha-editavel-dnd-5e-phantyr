@@ -82,9 +82,8 @@ Não há `window.Ficha` nem IIFE. Os mesmos arquivos são importados direto nos 
 ## Catálogo de classes (`js/data/classes/` e `js/classes-*.js`)
 
 - Fluxo: `app.init()` chama `loadClassesCatalog()` (fetch de `manifest.json` e dos pacotes), valida cada pacote e injeta o resultado no store com `setCatalog()`; `calc`, `ui` e `pdf/sections` só consultam `classes.byKey/forClass/...`.
-- Contrato de classe (`js/classes-contract.js`): `key` slug minúsculo único; `label` não vazio; `hitDie` ∈ {6, 8, 10, 12}; `saves` com exatamente 2 atributos distintos de `for,des,con,int,sab,car`; `spellAbility` nulo ou atributo válido; `caster` ∈ `null|'full'|'half'|'pact'` coerente com `spellAbility` (os dois nulos ou os dois preenchidos); `subclasses` lista de textos não vazios e sem repetição.
-- Pacote: `{ id, meta: { source, ... }, classes: [...] }`. Entrada inválida é descartada e o motivo vai em `errors`; em `key` duplicada vence a primeira e a seguinte vira erro. Falha de um pacote não derruba o app (o manifesto ausente sim, e vira toast de erro).
-- Adicionar classe ou subclasse: editar o JSON do pacote (ou criar um pacote novo e listá-lo no `manifest.json`). Não se edita JavaScript para isso; o teste de contrato em `tests/classes-catalog.test.mjs` cobre o formato.
+- Contrato dos dados (manifesto, pacote, classe e falhas de carregamento): ver `rules/contratos.md`, com tabela campo a campo e as mensagens do validador. Implementação em `js/classes-contract.js` (classe) e `js/classes-catalog.js` (pacote); coberto por `tests/classes-catalog.test.mjs`.
+- Adicionar classe ou subclasse: editar o JSON do pacote (ou criar um pacote novo e listá-lo no `manifest.json`). Não se edita JavaScript para isso.
 - O app precisa de HTTP para o `fetch` do catálogo (já é requisito dos módulos ES).
 
 ## Fluxo da interface

@@ -16,7 +16,7 @@ Nunca quebrar sem pedido explícito do usuário:
 - `vendor/pdf-lib.min.js` (1.17.1, MIT) continua script clássico, acessado pelo global `PDFLib`.
 - `package.json` existe só para os testes Node (`"type": "module"`, sem dependências).
 - Somente o proprietário do projeto decide sobre recursos do projeto (código, dados e catálogos); mudanças entram por branch + PR aprovada por ele.
-- Classes e subclasses vivem em JSON (`js/data/classes/`), validadas por `js/classes-contract.js`; adicionar classe/subclasse não deve exigir mudança de JavaScript.
+- Classes e subclasses vivem em JSON (`js/data/classes/`), validadas por `js/classes-contract.js`; adicionar classe/subclasse não deve exigir mudança de JavaScript. O contrato campo a campo está em `rules/contratos.md`.
 - Interface, PDF, README, commits e PRs em pt-BR.
 - O estado guarda apenas entradas; calculados são derivados (exceções: `combat.pvMaxManual`, `combat.ac`, `spells.cdManual`, `combat.iniciativaExtra`).
 - No PDF, todo campo é AcroForm editável, com nome único e estável.
@@ -56,6 +56,7 @@ Nunca quebrar sem pedido explícito do usuário:
 | Tema | Arquivo |
 | --- | --- |
 | Arquitetura, estado, regras e PDF | `rules/arquitetura.md` |
+| Contratos dos dados em JSON (classes) | `rules/contratos.md` |
 | Código, UI e visual | `rules/codigo.md` |
 | Testes e verificação | `rules/testes.md` |
 | Git, commits e PR | `rules/git.md` |
