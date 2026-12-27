@@ -113,6 +113,24 @@
     state.spells.circulos[circle].lista[index] = value;
   }
 
+  function applyWeaponDefaults(index, name) {
+    var catalog = Ficha.weaponsCatalog;
+    var weapon = catalog ? catalog.byName(name) : null;
+    if (!weapon) {
+      ui.renderWeaponDetail(index, name);
+      return;
+    }
+    var defaults = catalog.attackDefaults(weapon);
+    var attack = state.attacks[index];
+    attack.nome = defaults.nome;
+    attack.dano = defaults.dano;
+    attack.tipo = defaults.tipo;
+    attack.propriedades = defaults.propriedades;
+    attack.maestria = defaults.maestria;
+    ui.syncAttackFields(index, attack);
+    ui.renderWeaponDetail(index, attack.nome);
+  }
+
   function handleListField(element) {
     var listName = element.dataset.list;
     var index = calc.toNumber(element.dataset.index, 0);
@@ -125,6 +143,9 @@
     }
     var value = element.hasAttribute('data-number') ? calc.toNumber(element.value, 0) : element.value;
     state[listName][index][field] = value;
+    if (listName === 'attacks' && field === 'nome') {
+      applyWeaponDefaults(index, value);
+    }
   }
 
   function handleSkillCheck(element, isExpertise) {

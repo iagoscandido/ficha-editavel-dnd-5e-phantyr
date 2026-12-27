@@ -740,6 +740,35 @@ body {
   color: var(--ink-faint);
 }
 
+.attack-entry {
+  display: flex;
+  flex-direction: column;
+}
+
+.weapon-detail {
+  margin: 2px 0 8px var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border-left: 2px solid var(--gold-soft);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  background: rgba(255, 253, 244, 0.72);
+  font-size: var(--fs-sm);
+  color: var(--ink-soft);
+}
+
+.weapon-detail__props {
+  margin: var(--space-1) 0 0;
+  padding-left: 18px;
+}
+
+.weapon-detail__prop {
+  margin-bottom: 2px;
+}
+
+.weapon-detail__prop-name {
+  font-weight: 600;
+  color: var(--accent-dark);
+}
+
 /* Inventário */
 .inventory-summary {
   display: grid;
