@@ -29,7 +29,8 @@ Nunca quebrar sem pedido explícito do usuário:
 
 ## Comandos
 
-- `node --test tests/` — testes (14 casos).
+- `node --test tests/` — testes (20 casos).
+- `node scripts/gerar-magias-srd.mjs` — regenera `js/data/magias-srd-2024.js` a partir da API Open5e (não roda no app).
 - `node --check <arquivo>` — checagem de sintaxe.
 - Abrir `index.html` no browser integrado para conferir a interface.
 
