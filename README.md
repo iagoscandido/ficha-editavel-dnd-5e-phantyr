@@ -52,9 +52,15 @@ js/pdf/sections.js    blocos de cada aba (campos, tabelas, caixas)
 js/pdf/export.js      criação do PDF com pdf-lib, cabeçalho/rodapé e download
 vendor/pdf-lib.min.js pdf-lib 1.17.1 (MIT)
 tests/                testes de regras, cálculo e estado
+AGENTS.md             sinopse das regras para agentes de IA
+rules/                detalhes sob demanda para agentes (arquitetura, código, testes, git)
 ```
 
 Scripts são IIFEs clássicos (sem módulos ES) para funcionar em `file://`.
+
+## Para agentes de IA
+
+Leia `AGENTS.md` antes de alterar o projeto; os detalhes por tema ficam em `rules/` e são lidos quando o assunto aparece.
 
 ## Créditos
 
