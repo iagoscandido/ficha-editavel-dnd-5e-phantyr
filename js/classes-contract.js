@@ -76,4 +76,4 @@ export function validateClassEntry(entry) {
   };
 }
 
-export { ABILITY_KEYS, HIT_DIES, CASTERS, isSlug, isText };
+export { isSlug };

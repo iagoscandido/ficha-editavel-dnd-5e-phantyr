@@ -142,19 +142,12 @@ function currentWeight(state) {
   return items + coins / rules.COINS_PER_POUND;
 }
 
-function totalSpellSlots(state) {
-  return [1, 2, 3, 4, 5, 6, 7, 8, 9].reduce(function (total, circle) {
-    return total + toNumber(state.spells.circulos[circle].max, 0);
-  }, 0);
-}
-
 export const calc = {
   toNumber: toNumber,
   clamp: clamp,
   formatModifier: formatModifier,
   abilityModifier: abilityModifier,
   proficiencyBonus: proficiencyBonus,
-  halfCasterLevel: halfCasterLevel,
   spellSlotsFor: spellSlotsFor,
   pactMagicFor: pactMagicFor,
   savingThrowBonus: savingThrowBonus,
@@ -167,6 +160,5 @@ export const calc = {
   maxHitPoints: maxHitPoints,
   spellcasting: spellcasting,
   carryingCapacity: carryingCapacity,
-  currentWeight: currentWeight,
-  totalSpellSlots: totalSpellSlots
+  currentWeight: currentWeight
 };

@@ -69,10 +69,6 @@ function sanitize(text) {
   return output;
 }
 
-function textWidth(font, text, size) {
-  return font.widthOfTextAtSize(sanitize(text), size);
-}
-
 function breakLongWord(word, font, size, maxWidth) {
   var pieces = [];
   var current = '';
@@ -128,6 +124,5 @@ export const draw = {
   PAGE_HEIGHT: PAGE_HEIGHT,
   colors: colors,
   sanitize: sanitize,
-  textWidth: textWidth,
   wrapText: wrapText
 };
