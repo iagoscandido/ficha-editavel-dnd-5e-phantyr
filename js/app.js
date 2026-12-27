@@ -120,6 +120,7 @@
 
     if (!field) {
       handleSpellLine(listName, index, element.value);
+      ui.renderSpellDetail(listName, index, element.value);
       return;
     }
     var value = element.hasAttribute('data-number') ? calc.toNumber(element.value, 0) : element.value;

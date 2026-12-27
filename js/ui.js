@@ -210,13 +210,66 @@
 
   function spellLine(listName, index, value) {
     return (
-      '<div class="dynamic-row dynamic-row--spell">' +
-        '<span class="row-index">' + (index + 1) + '.</span>' +
-        '<input class="input input--small input--plain" type="text" data-list="' + listName + '" data-index="' + index + '"' +
-        ' value="' + escapeHtml(value) + '" aria-label="Magia ' + (index + 1) + '" autocomplete="off">' +
-        '<button type="button" class="btn btn--small btn--ghost row-remove" data-remove-list="' + listName + '" data-index="' + index + '" aria-label="Remover magia ' + (index + 1) + '">✕</button>' +
+      '<div class="spell-entry" data-spell-entry="' + listName + '-' + index + '">' +
+        '<div class="dynamic-row dynamic-row--spell">' +
+          '<span class="row-index">' + (index + 1) + '.</span>' +
+          '<input class="input input--small input--plain" type="text" data-list="' + listName + '" data-index="' + index + '"' +
+          ' list="spell-options-' + listName + '" value="' + escapeHtml(value) + '" aria-label="Magia ' + (index + 1) + '" autocomplete="off">' +
+          '<button type="button" class="btn btn--small btn--ghost row-remove" data-remove-list="' + listName + '" data-index="' + index + '" aria-label="Remover magia ' + (index + 1) + '">✕</button>' +
+        '</div>' +
+        '<div class="spell-detail" data-spell-detail hidden></div>' +
       '</div>'
     );
+  }
+
+  function spellDatalist(listName) {
+    var catalog = Ficha.spellsCatalog;
+    var level = listName === 'truques' ? 0 : calc.toNumber(listName.split('-')[1], 0);
+    var spells = catalog ? catalog.byLevel(level) : [];
+    var options = spells.map(function (spell) {
+      var label = [catalog.formatLevel(spell.level), spell.school].concat(spell.classes || []).filter(Boolean).join(' · ');
+      return '<option value="' + escapeHtml(spell.name) + '" label="' + escapeHtml(label) + '"></option>';
+    }).join('');
+    return '<datalist id="spell-options-' + listName + '" data-spell-options="' + listName + '">' + options + '</datalist>';
+  }
+
+  function renderSpellDetail(listName, index, value) {
+    var catalog = Ficha.spellsCatalog;
+    var entry = query('[data-spell-entry="' + listName + '-' + index + '"]');
+    if (!entry) return;
+    var panel = query('[data-spell-detail]', entry);
+    if (!panel) return;
+    var spell = catalog ? catalog.byName(value) : null;
+    if (!spell) {
+      panel.hidden = true;
+      panel.innerHTML = '';
+      return;
+    }
+
+    var meta = [catalog.formatLevel(spell.level), spell.school].concat(spell.classes || []).filter(Boolean);
+    var facts = [];
+    if (spell.castingTime) facts.push(['Tempo de conjuração', spell.castingTime]);
+    if (spell.rangeText) facts.push(['Alcance', spell.rangeText]);
+    if (spell.duration) facts.push(['Duração', spell.duration + (spell.concentration ? ' (concentração)' : '') + (spell.ritual ? ' · ritual' : '')]);
+    var components = catalog.components(spell);
+    if (components) facts.push(['Componentes', components]);
+    var effect = [];
+    if (spell.attackRoll) effect.push('ataque');
+    if (spell.savingThrow) effect.push('salvaguarda de ' + spell.savingThrow);
+    if (spell.damageRoll) effect.push(spell.damageRoll + (spell.damageTypes && spell.damageTypes.length ? ' (' + spell.damageTypes.join(', ') + ')' : ''));
+    if (effect.length) facts.push(['Efeito', effect.join(' · ')]);
+
+    var factsHtml = facts.map(function (fact) {
+      return '<div class="spell-detail__fact"><dt>' + escapeHtml(fact[0]) + '</dt><dd>' + escapeHtml(fact[1]) + '</dd></div>';
+    }).join('');
+
+    panel.innerHTML =
+      '<p class="spell-detail__meta">' + escapeHtml(meta.join(' · ')) + '</p>' +
+      '<dl class="spell-detail__facts">' + factsHtml + '</dl>' +
+      '<p class="spell-detail__desc">' + escapeHtml(spell.desc) + '</p>' +
+      (spell.higherLevel ? '<p class="spell-detail__higher"><strong>Em círculos superiores:</strong> ' + escapeHtml(spell.higherLevel) + '</p>' : '') +
+      '<p class="spell-detail__source">Texto original do SRD 2024, em inglês.</p>';
+    panel.hidden = false;
   }
 
   function renderSpellLines(state, listName) {
@@ -226,6 +279,12 @@
     container.innerHTML = (lines || []).map(function (value, index) {
       return spellLine(listName, index, value);
     }).join('');
+    var oldList = query('[data-spell-options="' + listName + '"]');
+    if (oldList) oldList.parentNode.removeChild(oldList);
+    container.insertAdjacentHTML('afterend', spellDatalist(listName));
+    (lines || []).forEach(function (value, index) {
+      renderSpellDetail(listName, index, value);
+    });
   }
 
   function renderSpellCircles() {
@@ -477,6 +536,7 @@
     renderSkills: renderSkills,
     renderList: renderList,
     renderSpellLines: renderSpellLines,
+    renderSpellDetail: renderSpellDetail,
     renderSpellCircles: renderSpellCircles,
     fillForm: fillForm,
     refreshDerived: refreshDerived,
