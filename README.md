@@ -11,6 +11,7 @@ Abra `index.html` diretamente no navegador (funciona via `file://`, sem servidor
 - As 8 abas cobrem Identidade, Atributos, Perícias, Magias, Ataques, Características, Inventário e Anotações.
 - Cálculos derivados (modificadores, proficiência, salvaguardas, perícias, iniciativa, Percepção Passiva, CD/ataque de magia, PV e carga) são atualizados a cada digitação; os campos calculados que também podem ser sobrescritos (CA, PV máximos, CD de magia) têm valor automático quando deixados em branco.
 - Escolher a classe aplica o preset 2024 (salvaguardas, dado de vida, atributo de conjuração e espaços de magia). Trocar o nível recalcula os espaços preservando os gastos. Bruxo usa Magia de Pacto; conjuradores parciais arredondam para cima.
+- O campo Subclasse é uma lista fechada com as 4 subclasses do PHB 2024 da classe escolhida, mais a opção "Outra (texto livre)" para homebrew ou subclasses antigas. Ao trocar de classe, uma subclasse que não pertença à nova classe é preservada em "Outra" com o texto digitado (sem apagar dados).
 - Os dados ficam um único personagem no `localStorage` do navegador (`ficha-dnd-5e:v1`, schema 1). **Exportar JSON** gera um backup e **Importar JSON** restaura a ficha. **Nova ficha** limpa os dados após confirmação.
 - Na aba Magias, cada campo sugere as magias do SRD 2024 daquele círculo (catálogo local, funciona offline) e mostra os detalhes da magia escolhida; digitar um nome livre continua funcionando. O estado guarda só o nome.
 - Na aba Ataques, o campo "Ataque" sugere as 38 armas do SRD 2024; ao escolher uma arma pelo nome, dano, tipo, propriedades e maestria são preenchidos automaticamente e o painel mostra os detalhes e as descrições das propriedades. O bônus de ataque continua manual.
@@ -23,6 +24,8 @@ Os arquivos em `js/data/` são snapshots locais do System Reference Document 5.2
 - `js/data/magias-srd-2024.js`: 339 magias. No painel de detalhes, o alcance e a área aparecem em pés com a conversão entre parênteses (ex.: `150 feet (45 m)`, `Sphere · 20 feet (6 m)`), e as distâncias do texto de escalonamento recebem a mesma anotação.
 - `js/data/armas-srd-2024.js`: 38 armas, com dano, tipo, alcance, propriedades e maestria. O alcance aparece em metros (ex.: `150/600 feet (45/180 m)`).
 - `js/data/itens-srd-2024.js` (203 itens comuns, com peso e custo) e `js/data/itens-magicos-srd-2024.js` (760 itens mágicos, com raridade, sintonização e resumo de arma/armadura): o painel mostra categoria, raridade, sintonização, custo, peso, dano/CA quando houver e a descrição; o custo fracionário aparece em sp/pc (ex.: `5 sp`, `1 pc`).
+
+A lista de subclasses fica em `js/data/subclasses-phb-2024.js`: apenas os nomes das 48 subclasses do Player's Handbook (2024), organizados pelas 12 classes da ficha, em inglês. É uma lista manual de nomes (sem descrições nem características) e não faz parte do SRD 5.2.
 
 A conversão fica em `js/units.js` e usa a aproximação de D&D: 5 pés = 1,5 m e 1 milha = 1,5 km, com vírgula decimal.
 
@@ -75,6 +78,8 @@ js/weapons-catalog.js busca e formatação do catálogo de armas
 js/data/itens-srd-2024.js   snapshot dos itens comuns do SRD 2024 (gerado)
 js/data/itens-magicos-srd-2024.js snapshot dos itens mágicos do SRD 2024 (gerado)
 js/items-catalog.js   busca, notas e formatação do catálogo de itens
+js/data/subclasses-phb-2024.js lista manual de nomes das subclasses do PHB 2024 por classe
+js/subclasses.js      consulta das subclasses por classe (forClass, has, normalize)
 js/ui.js              renderização das listas, selects, abas, toast
 js/app.js             eventos, formulário e fluxo da interface
 js/pdf/draw.js        paleta, fontes, sanitização WinAnsi e quebra de texto
@@ -101,5 +106,6 @@ Leia `AGENTS.md` antes de alterar o projeto; os detalhes por tema ficam em `rule
 
 - Criador do projeto: Iago da Silva Cândido ([GitHub](https://github.com/iagoscandido) · [LinkedIn](https://www.linkedin.com/in/iago-da-silva-candido/) · [iago.scandido3@gmail.com](mailto:iago.scandido3@gmail.com)).
 - Regras e catálogos (magias, armas e itens): System Reference Document 5.2 (D&D 5e 2024), © Wizards of the Coast, Creative Commons Attribution 4.0. Catálogos obtidos via [Open5e](https://open5e.com).
+- Nomes das subclasses: Player's Handbook (2024), © Wizards of the Coast; o projeto guarda apenas a lista de nomes por classe, sem descrições ou características.
 - Geração de PDF: [pdf-lib](https://github.com/Hopding/pdf-lib) 1.17.1, licença MIT.
 - D&D e Dungeons & Dragons são marcas da Wizards of the Coast; este projeto é uma ferramenta não oficial de fã.
