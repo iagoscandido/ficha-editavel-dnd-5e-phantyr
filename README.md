@@ -31,7 +31,9 @@ Os arquivos em `js/data/` são snapshots locais do System Reference Document 5.2
 - `js/data/armas-srd-2024.js`: 38 armas, com dano, tipo, alcance, propriedades e maestria. O alcance aparece em metros (ex.: `150/600 feet (45/180 m)`).
 - `js/data/itens-srd-2024.js` (203 itens comuns, com peso e custo) e `js/data/itens-magicos-srd-2024.js` (760 itens mágicos, com raridade, sintonização e resumo de arma/armadura): o painel mostra categoria, raridade, sintonização, custo, peso, dano/CA quando houver e a descrição; o custo fracionário aparece em sp/pc (ex.: `5 sp`, `1 pc`).
 
-A lista de subclasses fica em `js/data/subclasses-phb-2024.js`: apenas os nomes das 48 subclasses do Player's Handbook (2024), organizados pelas 12 classes da ficha, em inglês. É uma lista manual de nomes (sem descrições nem características) e não faz parte do SRD 5.2.
+Classes e subclasses ficam em JSON em `js/data/classes/`: o `manifest.json` lista os pacotes e cada pacote traz as classes com mecânica (dado de vida, salvaguardas, conjuração) e os nomes das subclasses. Os nomes das 48 subclasses do Player's Handbook (2024) são uma lista manual (sem descrições nem características) e não fazem parte do SRD 5.2.
+
+Para adicionar classe ou subclasse, edite o JSON do pacote (ou crie um pacote novo e o registre no `manifest.json`) — não é preciso tocar em JavaScript. O validador em `js/classes-contract.js` descarta entrada inválida e o motivo aparece em `classes.errors` (a interface avisa no toast); as regras do contrato estão em `rules/arquitetura.md`.
 
 A conversão fica em `js/units.js` e usa a aproximação de D&D: 5 pés = 1,5 m e 1 milha = 1,5 km, com vírgula decimal.
 
@@ -60,7 +62,7 @@ Todos os valores (inclusive os calculados) são campos de formulário editáveis
 
 ## Regras implementadas (2024)
 
-Tabelas em `js/rules.js`: 6 atributos, 18 perícias, bônus de proficiência por nível (1–20), salvaguardas e dado de vida por classe, espaços de magia de conjurador pleno, conjurador parcial e Magia de Pacto, 50 moedas por libra, tamanhos e alinhamentos.
+Tabelas em `js/rules.js`: 6 atributos, 18 perícias, bônus de proficiência por nível (1–20), espaços de magia de conjurador pleno, conjurador parcial e Magia de Pacto, 50 moedas por libra, tamanhos e alinhamentos. Salvaguardas e dado de vida por classe vêm do catálogo JSON (`js/data/classes/`).
 
 Cálculos em `js/calc.js` com testes em `tests/calc.test.mjs`:
 
@@ -84,8 +86,12 @@ js/weapons-catalog.js busca e formatação do catálogo de armas
 js/data/itens-srd-2024.js   snapshot dos itens comuns do SRD 2024 (gerado)
 js/data/itens-magicos-srd-2024.js snapshot dos itens mágicos do SRD 2024 (gerado)
 js/items-catalog.js   busca, notas e formatação do catálogo de itens
-js/data/subclasses-phb-2024.js lista manual de nomes das subclasses do PHB 2024 por classe
-js/subclasses.js      consulta das subclasses por classe (forClass, has, normalize)
+js/data/classes/manifest.json lista dos pacotes de classes
+js/data/classes/srd-2024.json  as 12 classes (mecânica) e as 48 subclasses do PHB 2024
+js/classes-contract.js contrato de validação de uma classe
+js/classes-catalog.js  valida pacote e monta o catálogo consultável
+js/classes-loader.js   baixa o manifesto e os pacotes por HTTP
+js/classes-store.js    catálogo em uso pela aplicação (byKey, forClass, hasSubclass)
 js/ui.js              renderização das listas, selects, abas, toast
 js/app.js             eventos, formulário e fluxo da interface
 js/pdf/draw.js        paleta, fontes, sanitização WinAnsi e quebra de texto

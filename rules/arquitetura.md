@@ -20,8 +20,12 @@ js/weapons-catalog.js busca/consulta pura no catálogo de armas (byName, search,
 js/data/itens-srd-2024.js   snapshot gerado dos 203 itens comuns do SRD 2024 (módulo ES, não JSON)
 js/data/itens-magicos-srd-2024.js snapshot gerado dos 760 itens mágicos do SRD 2024 (módulo ES, não JSON)
 js/items-catalog.js   busca/consulta pura do catálogo de itens (byName, search, notes, facts, costText, weightText)
-js/data/subclasses-phb-2024.js lista manual de nomes das 48 subclasses do PHB 2024 por classe (módulo ES, sem descrições)
-js/subclasses.js      consulta pura das subclasses por classe (forClass, has, normalize, CUSTOM_VALUE)
+js/data/classes/manifest.json  lista dos pacotes de classes (id + arquivo)
+js/data/classes/srd-2024.json    as 12 classes com mecânica e as 48 subclasses do PHB 2024 (JSON, dado puro)
+js/classes-contract.js contrato de uma classe: validateClassEntry (puro)
+js/classes-catalog.js  validateClassPack + createCatalog (puros)
+js/classes-loader.js   loadClassesCatalog(root): fetch do manifesto e dos pacotes
+js/classes-store.js    catálogo em uso (setCatalog/getCatalog + consultas)
 js/ui.js              renderização das listas/selects/abas e atualização dos valores derivados
 js/app.js             eventos, formulário, presets de classe e fluxo da interface
 js/pdf/draw.js        constantes A4, paleta, sanitização WinAnsi e quebra de texto
@@ -35,7 +39,9 @@ tests/calc.test.mjs   testes de regras, cálculo e estado (node:test)
 tests/spells-catalog.test.mjs  testes do snapshot e da busca de magias
 tests/weapons-catalog.test.mjs testes do snapshot e da busca de armas
 tests/items-catalog.test.mjs  testes dos snapshots de itens, notas e fatos do painel
-tests/subclasses.test.mjs     testes da lista de subclasses do PHB 2024 por classe
+tests/classes-catalog.test.mjs testes do contrato, do pacote real e das consultas
+tests/classes-loader.test.mjs   testes do loader com fetch simulado
+tests/helpers/catalog.mjs       lê manifesto/pacotes do disco e injeta no store
 vendor/               pdf-lib 1.17.1
 package.json        só para os testes Node ("type": "module", sem dependências)
 ```
@@ -65,10 +71,18 @@ Não há `window.Ficha` nem IIFE. Os mesmos arquivos são importados direto nos 
 
 ## Regras 2024 (`js/rules.js` e `js/calc.js`)
 
-- `rules`: `ABILITIES`, `ABILITY_LABELS`, `PROFICIENCY_BY_LEVEL`, `SKILLS` (18 perícias), `FULL_CASTER_SLOTS`, `PACT_MAGIC_BY_LEVEL`, `CLASSES`/`CLASS_BY_KEY` (12 classes com `hitDie`, `saves`, `spellAbility`, `caster`: `full`, `half` ou `pact`), `SIZES`, `ALIGNMENTS`, `COINS_PER_POUND` (50).
+- `rules`: `ABILITIES`, `ABILITY_LABELS`, `PROFICIENCY_BY_LEVEL`, `SKILLS` (18 perícias), `FULL_CASTER_SLOTS`, `PACT_MAGIC_BY_LEVEL`, `SIZES`, `ALIGNMENTS`, `COINS_PER_POUND` (50). Classes não ficam mais aqui.
+
+## Catálogo de classes (`js/data/classes/` e `js/classes-*.js`)
+
+- Fluxo: `app.init()` chama `loadClassesCatalog()` (fetch de `manifest.json` e dos pacotes), valida cada pacote e injeta o resultado no store com `setCatalog()`; `calc`, `ui` e `pdf/sections` só consultam `classes.byKey/forClass/...`.
+- Contrato de classe (`js/classes-contract.js`): `key` slug minúsculo único; `label` não vazio; `hitDie` ∈ {6, 8, 10, 12}; `saves` com exatamente 2 atributos distintos de `for,des,con,int,sab,car`; `spellAbility` nulo ou atributo válido; `caster` ∈ `null|'full'|'half'|'pact'` coerente com `spellAbility` (os dois nulos ou os dois preenchidos); `subclasses` lista de textos não vazios e sem repetição.
+- Pacote: `{ id, meta: { source, ... }, classes: [...] }`. Entrada inválida é descartada e o motivo vai em `errors`; em `key` duplicada vence a primeira e a seguinte vira erro. Falha de um pacote não derruba o app (o manifesto ausente sim, e vira toast de erro).
+- Adicionar classe ou subclasse: editar o JSON do pacote (ou criar um pacote novo e listá-lo no `manifest.json`). Não se edita JavaScript para isso; o teste de contrato em `tests/classes-catalog.test.mjs` cobre o formato.
+- O app precisa de HTTP para o `fetch` do catálogo (já é requisito dos módulos ES).
 - `calc`: `toNumber`, `clamp`, `formatModifier`, `abilityModifier`, `proficiencyBonus`, `halfCasterLevel`, `spellSlotsFor`, `pactMagicFor`, `savingThrowBonus`, `skillBonus`, `initiative`, `passivePerception`, `suggestedArmorClass`, `armorClass`, `averageHitPoints`, `maxHitPoints`, `spellcasting`, `carryingCapacity`, `currentWeight`.
 - Trocar a classe no app aplica o preset (salvaguardas, atributo de conjuração, espaços zerados e recalculados). Trocar o nível recalcula os espaços preservando os gastos.
-- Subclasse usa `subclasses` (`js/subclasses.js`) (lista manual de nomes do PHB 2024 em `js/data/subclasses-phb-2024.js`, 4 por classe, sem descrições nem características; não é SRD). `ui.renderSubclass` monta o select fechado `#f-subclasse` com as subclasses da classe + `Outra (texto livre)` (`#f-subclasse-outra`, com `data-path="identity.subclasse"`); sem classe o select fica desabilitado. `app.handleSubclassSelect` grava o nome no estado e mostra/esconde o texto livre. Valor fora da lista da classe (homebrew, ficha antiga ou troca de classe) cai em `Outra` preservando o texto; o estado continua sendo `identity.subclasse` string. Características seguem texto livre. Magias continuam sendo só nomes no estado; o catálogo local do SRD 2024 (`spellsCatalog`) oferece sugestões por círculo e um painel de detalhes em inglês, sem alterar o schema. O snapshot de `js/data/magias-srd-2024.js` é gerado por `scripts/gerar-magias-srd.mjs` a partir da API Open5e (CC-BY 4.0) e vira módulo ES com `export const`, importado por `js/spells-catalog.js` (não há `fetch` em runtime).
+- Subclasse e mecânica de classe vêm do catálogo JSON (`js/data/classes/`), consultado por `classes` (`js/classes-store.js`). `ui.renderSubclass` monta o select fechado `#f-subclasse` com as subclasses da classe + `Outra (texto livre)` (`#f-subclasse-outra`, com `data-path="identity.subclasse"`); sem classe o select fica desabilitado. `app.handleSubclassSelect` grava o nome no estado e mostra/esconde o texto livre. Valor fora da lista da classe (homebrew, ficha antiga ou troca de classe) cai em `Outra` preservando o texto; o estado continua sendo `identity.subclasse` string. Características seguem texto livre. Magias continuam sendo só nomes no estado; o catálogo local do SRD 2024 (`spellsCatalog`) oferece sugestões por círculo e um painel de detalhes em inglês, sem alterar o schema. O snapshot de `js/data/magias-srd-2024.js` é gerado por `scripts/gerar-magias-srd.mjs` a partir da API Open5e (CC-BY 4.0) e vira módulo ES com `export const`, importado por `js/spells-catalog.js` (não há `fetch` em runtime).
 - Ataques usam o mesmo padrão: `weaponsCatalog` lê `js/data/armas-srd-2024.js` (gerado por `scripts/gerar-armas-srd.mjs`) e preenche `dano`, `tipo`, `propriedades` e `maestria` quando o nome bate com uma arma; o `bonus` fica manual. Texto livre apenas oculta o painel, sem apagar campos. `ui.renderWeaponDetail`/`ui.syncAttackFields` cuidam da exibição e `app.applyWeaponDefaults` do preenchimento.
 - Inventário segue o mesmo padrão: `itemsCatalog` junta `js/data/itens-srd-2024.js` (203 comuns) e `js/data/itens-magicos-srd-2024.js` (760 mágicos), ambos gerados por `scripts/gerar-itens-srd.mjs`. Quando `inventory[i].nome` bate com um item, `app.applyItemDefaults` preenche `peso` (unitário) e `notas` (resumo: categoria, raridade, sintonização, custo; custo fracionário em sp/pc); `qtd` fica manual. `ui.renderItemDetail` monta o painel com `itemsCatalog.facts` (inclui dano/propriedades de arma e CA/tipo de armadura). Listas usam `<datalist>` fora do container (`weapon-options`, `item-options`).
 - Conversões métricas ficam em `units` (`js/units.js`) (5 pés = 1,5 m; 1 milha = 1,5 km; vírgula decimal): `metricFor`, `metricRange`/`annotateDistances` (`30 feet)` vira `30 feet / 9 m)`), `metricRangePair` (`150/600 feet (45/180 m)`) e `metricArea` (`Sphere · 20 feet (6 m)`). `spellsCatalog` e `weaponsCatalog` delegam para `units`. A descrição longa das magias em inglês não é alterada.
@@ -95,7 +109,7 @@ Pipeline: `sections` monta blocos → `compose` pagina → `export` cria o docum
 
 ## Ao adicionar um campo ou aba
 
-1. `js/rules.js`/`js/calc.js` se houver regra ou cálculo novo, com teste.
+1. `js/rules.js`/`js/calc.js` se houver regra ou cálculo novo, com teste; classe/subclasse nova entra no JSON do catálogo.
 2. `js/state.js` para o valor padrão; `js/ui.js` para exibir/atualizar.
 3. `index.html` com `data-path` (ou `data-list`/`data-field`) e rótulo `<label>`.
 4. `js/pdf/sections.js` para o campo correspondente no PDF, com nome que não colida.

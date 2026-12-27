@@ -7,8 +7,10 @@
 - `tests/spells-catalog.test.mjs` cobre integridade do snapshot (339 magias, nomes únicos, metadados CC-BY), `byName`, `byLevel`, `search`, formatação de componentes/rótulos e conversões métricas (`metricRange`, `metricArea`, `annotateDistances`).
 - `tests/weapons-catalog.test.mjs` cobre o snapshot (38 armas), `byName`, `search`, `attackDefaults` (propriedades com detalhes e maestria separada), `rangeText` com metros, `weaponClass` e rótulos.
 - `tests/items-catalog.test.mjs` cobre 203 + 760 itens únicos, metadados, `byName`, `search`, notas (custo em gp/sp/pc, raridade, sintonização), peso, fatos de arma/armadura e rótulos.
-- `tests/subclasses.test.mjs` cobre 12 classes × 4 subclasses (48 nomes únicos), amostras por classe, classe desconhecida, cópia defensiva, `has`/`normalize` e o valor reservado de "Outra".
-- Cobertura atual: modificadores, bônus de proficiência, 18 perícias, salvaguardas, espaços (pleno, parcial, pacto), iniciativa, Percepção Passiva, CA, PV, carga, normalização/merge do estado, serialização/importação, catálogos de magias, armas e itens e subclasses do PHB 2024 por classe.
+- `tests/classes-catalog.test.mjs` cobre o contrato (slug, `label`, `hitDie` ∈ 6/8/10/12, 2 salvaguardas distintas, coerência `caster`×`spellAbility`, subclasses únicas), o pacote real (12 classes, 48 subclasses), chave duplicada entre pacotes, catálogo vazio e o store.
+- `tests/classes-loader.test.mjs` cobre o loader com `fetch` simulado: manifesto + pacotes, pacote ausente (vira erro no catálogo), manifesto ausente (rejeita), classe inválida descartada e raiz padrão.
+- `tests/helpers/catalog.mjs` lê o manifesto e os pacotes do disco e injeta o catálogo real no store (os testes de cálculo dependem dele).
+- Cobertura atual: modificadores, bônus de proficiência, 18 perícias, salvaguardas, espaços (pleno, parcial, pacto), iniciativa, Percepção Passiva, CA, PV, carga, normalização/merge do estado, serialização/importação, catálogos de magias, armas e itens e o catálogo JSON de classes/subclasses.
 - Toda mudança em regra, cálculo, normalização, serialização ou PDF precisa de teste novo ou ajustado. Cubra casos de borda (vazio, `null`, texto, nível fora de 1–20, valores negativos).
 - Para PDF, teste o que for puro importando o módulo (por exemplo, `slugify` de `js/pdf/export.js`); a conferência visual fica na verificação manual abaixo.
 
