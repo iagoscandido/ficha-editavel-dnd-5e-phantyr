@@ -69,44 +69,17 @@
     return parts.join(', ');
   }
 
-  // Aproximações de D&D: 5 pés = 1,5 m (1 pé = 0,3 m) e 1 milha = 1,5 km.
-  function formatNumber(value) {
-    var rounded = Math.round(value * 10) / 10;
-    return String(rounded).replace('.', ',');
-  }
-
-  function metricFor(quantity, unit) {
-    var number = Number(String(quantity).replace(',', '.'));
-    if (!isFinite(number)) return '';
-    var normalized = String(unit || '').toLowerCase();
-    if (normalized === 'mile' || normalized === 'miles') {
-      return formatNumber(Math.round(number * 15) / 10) + ' km';
-    }
-    return formatNumber(Math.round(number * 3) / 10) + ' m';
-  }
-
-  // Anexa a conversão após cada distância em pés/milhas; "30 feet)" vira "30 feet / 9 m)".
-  function annotateDistances(text) {
-    return String(text === null || text === undefined ? '' : text).replace(
-      /(\d+(?:[.,]\d+)?)([\s-])(feet|foot|miles?)\b/gi,
-      function (match, quantity, separator, unit, offset, whole) {
-        var metric = metricFor(quantity, unit);
-        if (!metric) return match;
-        var rest = whole.slice(offset + match.length);
-        return rest.charAt(0) === ')' ? match + ' / ' + metric : match + ' (' + metric + ')';
-      }
-    );
-  }
-
   function metricRange(rangeText) {
-    return annotateDistances(rangeText);
+    return Ficha.units.metricRange(rangeText);
   }
 
   function metricArea(spell) {
-    if (!spell || !spell.shapeType || spell.shapeSize === null || spell.shapeSize === undefined) return '';
-    var shape = spell.shapeType.charAt(0).toUpperCase() + spell.shapeType.slice(1);
-    var unit = spell.shapeSizeUnit || 'feet';
-    return shape + ' · ' + spell.shapeSize + ' ' + unit + ' (' + metricFor(spell.shapeSize, unit) + ')';
+    if (!spell) return '';
+    return Ficha.units.metricArea(spell.shapeType, spell.shapeSize, spell.shapeSizeUnit);
+  }
+
+  function annotateDistances(text) {
+    return Ficha.units.annotateDistances(text);
   }
 
   function optionLabel(spell) {
