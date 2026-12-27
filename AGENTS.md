@@ -4,7 +4,7 @@ Sinopse das regras deste projeto. Os detalhes vivem em `rules/` e são lidos sob
 
 ## Projeto
 
-Ficha de personagem de D&D 5e (revisão 2024) editável: HTML, CSS e JavaScript puros, sem build, com visual de pergaminho e interface em pt-BR. Tem 8 abas (Identidade, Atributos, Perícias, Magias, Ataques, Características, Inventário, Anotações), cálculos automáticos, autosave em `localStorage` (`ficha-dnd-5e:v1`, schema 1), export/import JSON e exportação em PDF AcroForm editável (completo ou só a aba ativa). Uso em `README.md`.
+Ficha de personagem de D&D 5e (revisão 2024) editável: HTML, CSS e JavaScript puros, sem build, com visual de pergaminho e interface em pt-BR, com catálogos locais de magias e armas do SRD 2024 (Open5e). Tem 8 abas (Identidade, Atributos, Perícias, Magias, Ataques, Características, Inventário, Anotações), cálculos automáticos, autosave em `localStorage` (`ficha-dnd-5e:v1`, schema 1), export/import JSON e exportação em PDF AcroForm editável (completo ou só a aba ativa). Uso em `README.md`.
 
 ## Invariantes
 
@@ -29,8 +29,9 @@ Nunca quebrar sem pedido explícito do usuário:
 
 ## Comandos
 
-- `node --test tests/` — testes (22 casos).
+- `node --test tests/` — testes (30 casos).
 - `node scripts/gerar-magias-srd.mjs` — regenera `js/data/magias-srd-2024.js` a partir da API Open5e (não roda no app).
+- `node scripts/gerar-armas-srd.mjs` — regenera `js/data/armas-srd-2024.js` a partir da API Open5e (não roda no app).
 - `node --check <arquivo>` — checagem de sintaxe.
 - Abrir `index.html` no browser integrado para conferir a interface.
 

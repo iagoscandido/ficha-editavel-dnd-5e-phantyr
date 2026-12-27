@@ -4,15 +4,18 @@
 
 ```text
 index.html            marcação das abas e botões; carrega os scripts nesta ordem:
-                      vendor/pdf-lib.min.js → rules → calc → state → data/magias-srd-2024 → spells-catalog → ui → pdf/draw → pdf/compose → pdf/sections → pdf/export → app
+                      vendor/pdf-lib.min.js → rules → calc → state → units → data/magias-srd-2024 → spells-catalog → data/armas-srd-2024 → weapons-catalog → ui → pdf/draw → pdf/compose → pdf/sections → pdf/export → app
 css/tokens.css        cores, fontes e espaçamentos (tema pergaminho)
 css/base.css          reset, tipografia e campos
 css/layout.css        abas, cards, grades, tabelas, listas, rodapé, responsivo
 js/rules.js           tabelas das regras 2024
 js/calc.js            cálculos puros
 js/state.js           estado padrão, normalização, localStorage e JSON
+js/units.js           conversões puras de distância (pés/milhas → metros/quilômetros)
 js/data/magias-srd-2024.js  snapshot gerado das 339 magias do SRD 2024 (script IIFE, não JSON)
 js/spells-catalog.js  busca/consulta pura no catálogo (byName, byLevel, search, components, metricRange, metricArea)
+js/data/armas-srd-2024.js   snapshot gerado das 38 armas do SRD 2024 (script IIFE, não JSON)
+js/weapons-catalog.js busca/consulta pura no catálogo de armas (byName, search, attackDefaults, rangeText, summary)
 js/ui.js              renderização das listas/selects/abas e atualização dos valores derivados
 js/app.js             eventos, formulário, presets de classe e fluxo da interface
 js/pdf/draw.js        constantes A4, paleta, sanitização WinAnsi e quebra de texto
@@ -20,8 +23,10 @@ js/pdf/compose.js     compositor de blocos com paginação automática
 js/pdf/sections.js    blocos de cada aba (campos, tabelas, textareas, círculos de magia)
 js/pdf/export.js      criação do documento, fontes, metadados, rodapé, links e download
 scripts/gerar-magias-srd.mjs  baixa o SRD 2024 da API Open5e e regenera o snapshot (Node, fora do runtime)
+scripts/gerar-armas-srd.mjs   baixa as armas do SRD 2024 da API Open5e e regenera o snapshot
 tests/calc.test.mjs   testes de regras, cálculo e estado (node:test)
 tests/spells-catalog.test.mjs  testes do snapshot e da busca de magias
+tests/weapons-catalog.test.mjs testes do snapshot e da busca de armas
 vendor/               pdf-lib 1.17.1
 ```
 
@@ -52,8 +57,9 @@ O `globalThis` permite carregar os mesmos arquivos no Node via `vm.runInThisCont
 - `rules`: `ABILITIES`, `ABILITY_LABELS`, `PROFICIENCY_BY_LEVEL`, `SKILLS` (18 perícias), `FULL_CASTER_SLOTS`, `PACT_MAGIC_BY_LEVEL`, `CLASSES`/`CLASS_BY_KEY` (12 classes com `hitDie`, `saves`, `spellAbility`, `caster`: `full`, `half` ou `pact`), `SIZES`, `ALIGNMENTS`, `COINS_PER_POUND` (50).
 - `calc`: `toNumber`, `clamp`, `formatModifier`, `abilityModifier`, `proficiencyBonus`, `halfCasterLevel`, `spellSlotsFor`, `pactMagicFor`, `savingThrowBonus`, `skillBonus`, `initiative`, `passivePerception`, `suggestedArmorClass`, `armorClass`, `averageHitPoints`, `maxHitPoints`, `spellcasting`, `carryingCapacity`, `currentWeight`.
 - Trocar a classe no app aplica o preset (salvaguardas, atributo de conjuração, espaços zerados e recalculados). Trocar o nível recalcula os espaços preservando os gastos.
-- Subclasse, ataques, itens e características são texto livre. Magias continuam sendo só nomes no estado; o catálogo local do SRD 2024 (`Ficha.spellsCatalog`) oferece sugestões por círculo e um painel de detalhes em inglês, sem alterar o schema. O snapshot de `js/data/magias-srd-2024.js` é gerado por `scripts/gerar-magias-srd.mjs` a partir da API Open5e (CC-BY 4.0) e vira script IIFE porque `fetch` local não funciona em `file://`.
-- Conversões métricas do catálogo ficam em `spellsCatalog`: `metricRange` e `annotateDistances` (5 pés = 1,5 m; 1 milha = 1,5 km; vírgula decimal; `30 feet)` vira `30 feet / 9 m)`) e `metricArea` (`Sphere · 20 feet (6 m)`). A descrição longa em inglês não é alterada.
+- Subclasse, itens e características são texto livre. Magias continuam sendo só nomes no estado; o catálogo local do SRD 2024 (`Ficha.spellsCatalog`) oferece sugestões por círculo e um painel de detalhes em inglês, sem alterar o schema. O snapshot de `js/data/magias-srd-2024.js` é gerado por `scripts/gerar-magias-srd.mjs` a partir da API Open5e (CC-BY 4.0) e vira script IIFE porque `fetch` local não funciona em `file://`.
+- Ataques usam o mesmo padrão: `Ficha.weaponsCatalog` lê `js/data/armas-srd-2024.js` (gerado por `scripts/gerar-armas-srd.mjs`) e preenche `dano`, `tipo`, `propriedades` e `maestria` quando o nome bate com uma arma; o `bonus` fica manual. Texto livre apenas oculta o painel, sem apagar campos. `ui.renderWeaponDetail`/`ui.syncAttackFields` cuidam da exibição e `app.applyWeaponDefaults` do preenchimento.
+- Conversões métricas ficam em `Ficha.units` (5 pés = 1,5 m; 1 milha = 1,5 km; vírgula decimal): `metricFor`, `metricRange`/`annotateDistances` (`30 feet)` vira `30 feet / 9 m)`), `metricRangePair` (`150/600 feet (45/180 m)`) e `metricArea` (`Sphere · 20 feet (6 m)`). `spellsCatalog` e `weaponsCatalog` delegam para `units`. A descrição longa das magias em inglês não é alterada.
 
 ## Fluxo da interface
 
