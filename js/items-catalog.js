@@ -6,20 +6,13 @@
 import { units } from './units.js';
 import { SRD_ITEMS, SRD_ITEMS_META } from './data/itens-srd-2024.js';
 import { SRD_MAGIC_ITEMS, SRD_MAGIC_ITEMS_META } from './data/itens-magicos-srd-2024.js';
+import { normalize } from './text.js';
 
 var ITEMS = Array.isArray(SRD_ITEMS) ? SRD_ITEMS : [];
 var MAGIC_ITEMS = Array.isArray(SRD_MAGIC_ITEMS) ? SRD_MAGIC_ITEMS : [];
 var ALL = ITEMS.concat(MAGIC_ITEMS).sort(function (a, b) {
   return a.name.localeCompare(b.name, 'en');
 });
-
-function normalize(text) {
-  return String(text === null || text === undefined ? '' : text)
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .toLowerCase()
-    .trim();
-}
 
 function byName(name) {
   var target = normalize(name);

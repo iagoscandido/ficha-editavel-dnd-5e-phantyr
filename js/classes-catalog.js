@@ -5,6 +5,7 @@
  * duplicada vence a primeira entrada.
  */
 import { validateClassEntry, isSlug } from './classes-contract.js';
+import { normalize } from './text.js';
 
 function validatePackMeta(pack, errors) {
   if (!pack || typeof pack !== 'object' || Array.isArray(pack)) {
@@ -41,14 +42,6 @@ export function validateClassPack(pack) {
   });
 
   return { id: pack.id, meta: pack.meta, classes: classes, errors: errors };
-}
-
-function normalize(text) {
-  return String(text === null || text === undefined ? '' : text)
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .toLowerCase()
-    .trim();
 }
 
 // Junta pacotes validados num catálogo consultável.
