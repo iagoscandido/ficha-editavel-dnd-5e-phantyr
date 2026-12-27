@@ -116,7 +116,8 @@
     }
     ctx.textField(page, cell.name, cell.value, x, y, width, FIELD_HEIGHT, {
       size: cell.size || 10,
-      align: cell.align || 'left'
+      align: cell.align || 'left',
+      background: 'fieldBg'
     });
   }
 
@@ -209,7 +210,8 @@
             var y = cursorTop - LABEL_HEIGHT - cell.boxHeight;
             ctx.textField(page, cell.spec.name, cell.spec.value, cursorX, y, cell.width, cell.boxHeight, {
               size: SIZE,
-              multiline: true
+              multiline: true,
+              background: 'fieldBg'
             });
             cursorX += cell.width + GAP_X;
           });
@@ -295,7 +297,8 @@
               ctx.textField(page, fieldName, value, cellX, rowBottom, cellWidth, rowHeight, {
                 size: fontSize,
                 align: column.align || 'left',
-                borderless: true
+                borderless: true,
+                background: rowIndex % 2 === 1 ? 'rowAlt' : 'white'
               });
             }
             cellX += cellWidth + GAP_X;
@@ -326,12 +329,13 @@
           var rowTop = top - index * rowHeight;
           var rowBottom = rowTop - rowHeight;
           var number = startIndex + index + 1;
-          ctx.text(page, number + '.', x + 16, rowBottom + 4.8, { font: 'labelRegular', size: 7.5, color: 'inkFaint', align: 'right', width: 12 });
-          ctx.textField(page, config.namePrefix + '.n' + (startIndex + index + 1), value, x + 22, rowBottom, width - 22, rowHeight, {
+          ctx.text(page, number + '.', x + 18, rowBottom + 4.8, { font: 'labelRegular', size: 7.5, color: 'inkFaint', align: 'right', width: 12 });
+          ctx.textField(page, config.namePrefix + '.n' + (startIndex + index + 1), value, x + 24, rowBottom + 1.2, width - 24, rowHeight - 2.4, {
             size: 9.5,
-            borderless: true
+            borderless: true,
+            background: 'white'
           });
-          ctx.line(page, x + 22, rowBottom, x + width, rowBottom, { color: 'lineSoft', width: 0.4 });
+          ctx.line(page, x + 24, rowBottom, x + width, rowBottom, { color: 'lineSoft', width: 0.4 });
         });
       }
     };
@@ -383,12 +387,13 @@
         lines.forEach(function (value, index) {
           var rowBottom = rowTop - (index + 1) * rowHeight;
           var number = startIndex + index + 1;
-          ctx.text(page, number + '.', x + 16, rowBottom + 4.8, { font: 'labelRegular', size: 7.5, color: 'inkFaint', align: 'right', width: 12 });
-          ctx.textField(page, 'magias.circulo' + circle + '.magia' + number, value, x + 22, rowBottom, width - 22, rowHeight, {
+          ctx.text(page, number + '.', x + 18, rowBottom + 4.8, { font: 'labelRegular', size: 7.5, color: 'inkFaint', align: 'right', width: 12 });
+          ctx.textField(page, 'magias.circulo' + circle + '.magia' + number, value, x + 24, rowBottom + 1.2, width - 24, rowHeight - 2.4, {
             size: 9.5,
-            borderless: true
+            borderless: true,
+            background: 'white'
           });
-          ctx.line(page, x + 22, rowBottom, x + width, rowBottom, { color: 'lineSoft', width: 0.4 });
+          ctx.line(page, x + 24, rowBottom, x + width, rowBottom, { color: 'lineSoft', width: 0.4 });
         });
       }
     };
@@ -439,17 +444,17 @@
     var fontSize = 8.6;
     var lineHeight = 10.5;
     var rowGap = 4;
-    var widthNome = 120;
-    var widthOrigem = 92;
+    var leftWidth = 214;
+    var nameHeight = 17;
 
     function layout(width, ctx) {
-      var widthDesc = width - widthNome - widthOrigem - GAP_X * 2;
+      var widthDesc = width - leftWidth - GAP_X;
       return features.map(function (feature) {
         var lines = Math.max(2, draw.wrapText(feature.descricao, ctx.font('body'), fontSize, widthDesc - 10).length);
         return {
           feature: feature,
           widthDesc: widthDesc,
-          height: Math.max(28, lines * lineHeight + 9)
+          height: Math.max(34, lines * lineHeight + 9)
         };
       });
     }
@@ -460,37 +465,42 @@
       height: function (width, ctx) {
         return TABLE_HEADER_HEIGHT + layout(width, ctx).reduce(function (total, item) {
           return total + item.height + rowGap;
-        }, 0);
+        }, 0) - rowGap;
       },
       draw: function (ctx, page, x, top, width) {
         var headerY = top - TABLE_HEADER_HEIGHT;
         ctx.box(page, x, headerY, width, TABLE_HEADER_HEIGHT, { fill: 'headFill', border: 'line', borderWidth: 0.5 });
-        ctx.text(page, 'NOME', x + 4, headerY + 4.8, { font: 'label', size: 6.4, color: 'ink' });
-        ctx.text(page, 'ORIGEM', x + widthNome + GAP_X + 4, headerY + 4.8, { font: 'label', size: 6.4, color: 'ink' });
-        ctx.text(page, 'DESCRIÇÃO', x + widthNome + widthOrigem + GAP_X * 2 + 4, headerY + 4.8, { font: 'label', size: 6.4, color: 'ink' });
+        ctx.text(page, 'NOME E ORIGEM', x + 4, headerY + 4.8, { font: 'label', size: 6.4, color: 'ink' });
+        ctx.text(page, 'DESCRIÇÃO', x + leftWidth + GAP_X + 4, headerY + 4.8, { font: 'label', size: 6.4, color: 'ink' });
 
         var rowTop = headerY;
         layout(width, ctx).forEach(function (item, index) {
           var globalIndex = startIndex + index + 1;
-          var rowBottom = rowTop - item.height - rowGap;
+          var rowBottom = rowTop - item.height;
+          var background = index % 2 === 1 ? 'rowAlt' : 'white';
 
           if (index % 2 === 1) ctx.box(page, x, rowBottom, width, item.height, { fill: 'rowAlt' });
-          ctx.line(page, x, rowBottom, x + width, rowBottom, { color: 'lineSoft', width: 0.4 });
+          ctx.line(page, x, rowBottom, x + width, rowBottom, { color: 'line', width: 0.35 });
 
-          ctx.textField(page, 'caracteristicas.nome.' + globalIndex, item.feature.nome, x, rowTop - 16, widthNome, 16, { size: 8.8, borderless: true });
-          ctx.textField(page, 'caracteristicas.origem.' + globalIndex, item.feature.origem, x + widthNome + GAP_X, rowTop - 16, widthOrigem, 16, { size: 8.8, borderless: true });
-          ctx.textField(
-            page,
-            'caracteristicas.descricao.' + globalIndex,
-            item.feature.descricao,
-            x + widthNome + widthOrigem + GAP_X * 2,
-            rowTop - item.height,
-            item.widthDesc,
-            item.height,
-            { size: fontSize, multiline: true, borderless: true }
-          );
+          // Coluna esquerda: nome em cima, origem embaixo; coluna direita: descrição ocupa a linha inteira.
+          ctx.textField(page, 'caracteristicas.nome.' + globalIndex, item.feature.nome, x, rowTop - nameHeight, leftWidth, nameHeight, {
+            size: 9,
+            borderless: true,
+            background: background
+          });
+          ctx.textField(page, 'caracteristicas.origem.' + globalIndex, item.feature.origem, x, rowBottom, leftWidth, item.height - nameHeight, {
+            size: 7.8,
+            borderless: true,
+            background: background
+          });
+          ctx.textField(page, 'caracteristicas.descricao.' + globalIndex, item.feature.descricao, x + leftWidth + GAP_X, rowBottom, item.widthDesc, item.height, {
+            size: fontSize,
+            multiline: true,
+            borderless: true,
+            background: background
+          });
 
-          rowTop = rowBottom;
+          rowTop = rowBottom - rowGap;
         });
       }
     };
@@ -700,7 +710,7 @@
       [1, 2, 3].forEach(function (circle) {
         blocks.push(spellCircleBlock({
           circle: circle,
-          lines: state.spells.circulos[circle].lista,
+          lines: state.spells.circulos[circle].lista.length > 0 ? state.spells.circulos[circle].lista : ['', ''],
           startIndex: 0,
           used: state.spells.circulos[circle].gastos,
           max: state.spells.circulos[circle].max,

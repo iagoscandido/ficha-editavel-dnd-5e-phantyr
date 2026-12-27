@@ -28,6 +28,7 @@
     headFill: '#e3d2aa',
     rowAlt: '#f7f0df',
     fieldBg: '#fffdf6',
+    white: '#ffffff',
     danger: '#8f1d14',
     ok: '#2f5d34'
   };

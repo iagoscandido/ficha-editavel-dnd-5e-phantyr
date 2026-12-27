@@ -1,0 +1,61 @@
+# Ficha de Personagem · D&D 5e (2024)
+
+Ficha editável em HTML, CSS e JavaScript puros, com visual de pergaminho, salvamento automático no navegador e exportação para PDF editável (AcroForm).
+
+## Como usar
+
+Abra `index.html` diretamente no navegador (funciona via `file://`, sem servidor e sem build).
+
+- As 8 abas cobrem Identidade, Atributos, Perícias, Magias, Ataques, Características, Inventário e Anotações.
+- Cálculos derivados (modificadores, proficiência, salvaguardas, perícias, iniciativa, Percepção Passiva, CD/ataque de magia, PV e carga) são atualizados a cada digitação; os campos calculados que também podem ser sobrescritos (CA, PV máximos, CD de magia) têm valor automático quando deixados em branco.
+- Escolher a classe aplica o preset 2024 (salvaguardas, dado de vida, atributo de conjuração e espaços de magia). Trocar o nível recalcula os espaços preservando os gastos. Bruxo usa Magia de Pacto; conjuradores parciais arredondam para cima.
+- Os dados ficam um único personagem no `localStorage` do navegador (`ficha-dnd-5e:v1`, schema 1). **Exportar JSON** gera um backup e **Importar JSON** restaura a ficha. **Nova ficha** limpa os dados após confirmação.
+
+## PDF editável
+
+O botão **Baixar PDF** oferece:
+
+- **PDF completo (todas as abas)** — cada aba começa em uma página nova, com paginação automática quando o conteúdo não cabe.
+- **PDF somente desta aba** — exporta a aba ativa.
+
+Todos os valores (inclusive os calculados) são campos de formulário editáveis no PDF, com caixas de seleção para proficiências, especializações e demais marcações. Observações:
+
+- Alterações feitas no PDF não recalculam os outros campos.
+- Campos multilinha usam fonte padrão do PDF; quebras de linha manuais aparecem corretamente, mas o texto longo é quebrado automaticamente pelo leitor de PDF ao editar.
+- A sanitização converte caracteres fora do WinAnsi (ex.: emojis) para `?`, pois as fontes padrão do PDF não os suportam.
+
+## Regras implementadas (2024)
+
+Tabelas em `js/rules.js`: 6 atributos, 18 perícias, bônus de proficiência por nível (1–20), salvaguardas e dado de vida por classe, espaços de magia de conjurador pleno, conjurador parcial e Magia de Pacto, 50 moedas por libra, tamanhos e alinhamentos.
+
+Cálculos em `js/calc.js` com testes em `tests/calc.test.mjs`:
+
+```sh
+node --test tests/
+```
+
+## Estrutura
+
+```text
+index.html            marcação das abas e botões
+css/                  tokens (pergaminho), base e layout responsivo
+js/rules.js           dados das regras 2024
+js/calc.js            cálculos puros
+js/state.js           estado padrão, normalização, localStorage e JSON
+js/ui.js              renderização das listas, selects, abas, toast
+js/app.js             eventos, formulário e fluxo da interface
+js/pdf/draw.js        paleta, fontes, sanitização WinAnsi e quebra de texto
+js/pdf/compose.js     fluxo de blocos com paginação automática
+js/pdf/sections.js    blocos de cada aba (campos, tabelas, caixas)
+js/pdf/export.js      criação do PDF com pdf-lib, cabeçalho/rodapé e download
+vendor/pdf-lib.min.js pdf-lib 1.17.1 (MIT)
+tests/                testes de regras, cálculo e estado
+```
+
+Scripts são IIFEs clássicos (sem módulos ES) para funcionar em `file://`.
+
+## Créditos
+
+- Regras: System Reference Document 5.2 (D&D 5e 2024), Creative Commons Attribution 4.0.
+- Geração de PDF: [pdf-lib](https://github.com/Hopding/pdf-lib) 1.17.1, licença MIT.
+- D&D e Dungeons & Dragons são marcas da Wizards of the Coast; este projeto é uma ferramenta não oficial de fã.

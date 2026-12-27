@@ -134,16 +134,9 @@
       }
 
       var field = form.createTextField(name);
-      if (opts.multiline) field.enableMultiline();
-      field.setText(safeValue);
-      field.setFontSize(size);
-      if (opts.align === 'center') {
-        field.setAlignment(PDFLib.TextAlignment.Center);
-      } else if (opts.align === 'right') {
-        field.setAlignment(PDFLib.TextAlignment.Right);
-      }
-
       var padding = borderless ? (opts.align === 'center' ? 0 : 3) : 3;
+
+      // addToPage primeiro: ele grava a entrada /DA que setFontSize e setText exigem.
       field.addToPage(page, {
         x: x + padding,
         y: y,
@@ -151,8 +144,17 @@
         height: height,
         font: font('body'),
         textColor: color('ink'),
+        backgroundColor: color(opts.background || 'fieldBg'),
         borderWidth: 0
       });
+      if (opts.multiline) field.enableMultiline();
+      field.setFontSize(size);
+      if (opts.align === 'center') {
+        field.setAlignment(PDFLib.TextAlignment.Center);
+      } else if (opts.align === 'right') {
+        field.setAlignment(PDFLib.TextAlignment.Right);
+      }
+      field.setText(safeValue);
       return field;
     }
 

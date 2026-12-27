@@ -173,6 +173,7 @@
     var max = target.max === '' ? null : Number(target.max);
     var isOptional = target.dataset.path === 'combat.pvMaxManual' || target.dataset.path === 'combat.ac' || target.dataset.path === 'spells.cdManual';
 
+    var original = target.value;
     if (target.value === '' && min !== null && !isOptional) {
       target.value = min;
     }
@@ -181,6 +182,10 @@
       if (min !== null) value = Math.max(min, value);
       if (max !== null) value = Math.min(max, value);
       target.value = value;
+    }
+    // O texto exibido mudou fora do evento input: reaplica no estado pelo caminho normal.
+    if (target.value !== original) {
+      target.dispatchEvent(new Event('input', { bubbles: true }));
     }
   }
 
