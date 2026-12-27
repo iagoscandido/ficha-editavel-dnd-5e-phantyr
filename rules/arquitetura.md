@@ -12,7 +12,7 @@ js/rules.js           tabelas das regras 2024
 js/calc.js            cálculos puros
 js/state.js           estado padrão, normalização, localStorage e JSON
 js/data/magias-srd-2024.js  snapshot gerado das 339 magias do SRD 2024 (script IIFE, não JSON)
-js/spells-catalog.js  busca/consulta pura no catálogo (byName, byLevel, search, components)
+js/spells-catalog.js  busca/consulta pura no catálogo (byName, byLevel, search, components, metricRange, metricArea)
 js/ui.js              renderização das listas/selects/abas e atualização dos valores derivados
 js/app.js             eventos, formulário, presets de classe e fluxo da interface
 js/pdf/draw.js        constantes A4, paleta, sanitização WinAnsi e quebra de texto
@@ -53,6 +53,7 @@ O `globalThis` permite carregar os mesmos arquivos no Node via `vm.runInThisCont
 - `calc`: `toNumber`, `clamp`, `formatModifier`, `abilityModifier`, `proficiencyBonus`, `halfCasterLevel`, `spellSlotsFor`, `pactMagicFor`, `savingThrowBonus`, `skillBonus`, `initiative`, `passivePerception`, `suggestedArmorClass`, `armorClass`, `averageHitPoints`, `maxHitPoints`, `spellcasting`, `carryingCapacity`, `currentWeight`.
 - Trocar a classe no app aplica o preset (salvaguardas, atributo de conjuração, espaços zerados e recalculados). Trocar o nível recalcula os espaços preservando os gastos.
 - Subclasse, ataques, itens e características são texto livre. Magias continuam sendo só nomes no estado; o catálogo local do SRD 2024 (`Ficha.spellsCatalog`) oferece sugestões por círculo e um painel de detalhes em inglês, sem alterar o schema. O snapshot de `js/data/magias-srd-2024.js` é gerado por `scripts/gerar-magias-srd.mjs` a partir da API Open5e (CC-BY 4.0) e vira script IIFE porque `fetch` local não funciona em `file://`.
+- Conversões métricas do catálogo ficam em `spellsCatalog`: `metricRange` e `annotateDistances` (5 pés = 1,5 m; 1 milha = 1,5 km; vírgula decimal; `30 feet)` vira `30 feet / 9 m)`) e `metricArea` (`Sphere · 20 feet (6 m)`). A descrição longa em inglês não é alterada.
 
 ## Fluxo da interface
 

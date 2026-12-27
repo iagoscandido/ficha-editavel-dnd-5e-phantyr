@@ -18,6 +18,8 @@ Abra `index.html` diretamente no navegador (funciona via `file://`, sem servidor
 
 O arquivo `js/data/magias-srd-2024.js` é um snapshot com as 339 magias do System Reference Document 5.2 (D&D 2024), obtido da API [Open5e](https://open5e.com) v2 (`document__key__in=srd-2024`) e distribuído sob CC-BY 4.0. O conteúdo das magias fica no idioma original (inglês); os rótulos da ficha ficam em pt-BR.
 
+No painel de detalhes, o alcance e a área aparecem em pés com a conversão entre parênteses (ex.: `150 feet (45 m)`, `Sphere · 20 feet (6 m)`), e as distâncias do texto de escalonamento recebem a mesma anotação. A conversão usa a aproximação de D&D: 5 pés = 1,5 m e 1 milha = 1,5 km, com vírgula decimal.
+
 Para regenerar o snapshot (Node 18+, sem dependências):
 
 ```sh

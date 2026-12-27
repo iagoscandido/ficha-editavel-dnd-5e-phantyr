@@ -4,7 +4,7 @@
 
 - Ferramenta: `node --test tests/`, usando `node:test` e `node:assert/strict`. Sem dependências novas.
 - `tests/calc.test.mjs` carrega `js/rules.js`, `js/calc.js` e `js/state.js` com `vm.runInThisContext` (por isso as IIFEs usam `globalThis`). Se testar um arquivo novo, inclua-o nessa lista.
-- `tests/spells-catalog.test.mjs` carrega `js/data/magias-srd-2024.js` e `js/spells-catalog.js`; cobre integridade do snapshot (339 magias, nomes únicos, metadados CC-BY), `byName`, `byLevel`, `search` e formatação de componentes/rótulos.
+- `tests/spells-catalog.test.mjs` carrega `js/data/magias-srd-2024.js` e `js/spells-catalog.js`; cobre integridade do snapshot (339 magias, nomes únicos, metadados CC-BY), `byName`, `byLevel`, `search`, formatação de componentes/rótulos e conversões métricas (`metricRange`, `metricArea`, `annotateDistances`).
 - Cobertura atual: modificadores, bônus de proficiência, 18 perícias, salvaguardas, espaços (pleno, parcial, pacto), iniciativa, Percepção Passiva, CA, PV, carga, normalização/merge do estado, serialização/importação e catálogo de magias.
 - Toda mudança em regra, cálculo, normalização, serialização ou PDF precisa de teste novo ou ajustado. Cubra casos de borda (vazio, `null`, texto, nível fora de 1–20, valores negativos).
 - Para PDF, teste o que for puro (por exemplo, `slugify`, `sanitize`, `wrapText`) carregando os scripts via `vm`; a conferência visual fica na verificação manual abaixo.
