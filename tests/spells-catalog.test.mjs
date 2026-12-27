@@ -74,6 +74,37 @@ test('search combina termo, nível, escola e classe', () => {
   assert.ok(naDescricao.some((spell) => spell.name === 'Fireball'));
 });
 
+test('alcance e área recebem conversão para metros pela regra de D&D', () => {
+  assert.equal(spellsCatalog.metricRange('150 feet'), '150 feet (45 m)');
+  assert.equal(spellsCatalog.metricRange('15 feet'), '15 feet (4,5 m)');
+  assert.equal(spellsCatalog.metricRange('5 feet'), '5 feet (1,5 m)');
+  assert.equal(spellsCatalog.metricRange('10 feet'), '10 feet (3 m)');
+  assert.equal(spellsCatalog.metricRange('1 mile'), '1 mile (1,5 km)');
+  assert.equal(spellsCatalog.metricRange('500 miles'), '500 miles (750 km)');
+  assert.equal(spellsCatalog.metricRange('Self'), 'Self');
+  assert.equal(spellsCatalog.metricRange('Touch'), 'Touch');
+  assert.equal(spellsCatalog.metricRange('Sight'), 'Sight');
+
+  assert.equal(spellsCatalog.metricArea(spellsCatalog.byName('Fireball')), 'Sphere · 20 feet (6 m)');
+  assert.equal(spellsCatalog.metricArea(spellsCatalog.byName('Burning Hands')), 'Cone · 15 feet (4,5 m)');
+  assert.equal(spellsCatalog.metricArea(spellsCatalog.byName('Misty Step')), '');
+});
+
+test('escalonamento anota distâncias sem mexer no restante do texto', () => {
+  const spare = spellsCatalog.byName('Spare the Dying').higherLevel;
+  assert.equal(
+    spellsCatalog.annotateDistances(spare),
+    'The range doubles when you reach levels 5 (30 feet / 9 m), 11 (60 feet / 18 m), and 17 (120 feet / 36 m).'
+  );
+  const fog = spellsCatalog.byName('Fog Cloud').higherLevel;
+  assert.equal(
+    spellsCatalog.annotateDistances(fog),
+    "The fog's radius increases by 20 feet (6 m) for each spell slot level above 1."
+  );
+  const fireball = spellsCatalog.byName('Fireball').higherLevel;
+  assert.equal(spellsCatalog.annotateDistances(fireball), fireball);
+});
+
 test('componentes e rótulo de opção são formatados para exibição', () => {
   const fireball = spellsCatalog.byName('Fireball');
   const components = spellsCatalog.components(fireball);
