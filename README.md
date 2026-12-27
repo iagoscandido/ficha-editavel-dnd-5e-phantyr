@@ -14,6 +14,7 @@ Abra `index.html` diretamente no navegador (funciona via `file://`, sem servidor
 - Os dados ficam um único personagem no `localStorage` do navegador (`ficha-dnd-5e:v1`, schema 1). **Exportar JSON** gera um backup e **Importar JSON** restaura a ficha. **Nova ficha** limpa os dados após confirmação.
 - Na aba Magias, cada campo sugere as magias do SRD 2024 daquele círculo (catálogo local, funciona offline) e mostra os detalhes da magia escolhida; digitar um nome livre continua funcionando. O estado guarda só o nome.
 - Na aba Ataques, o campo "Ataque" sugere as 38 armas do SRD 2024; ao escolher uma arma pelo nome, dano, tipo, propriedades e maestria são preenchidos automaticamente e o painel mostra os detalhes e as descrições das propriedades. O bônus de ataque continua manual.
+- Na aba Inventário, o campo "Item" sugere os 963 itens do SRD 2024 (comuns e mágicos); ao escolher um item pelo nome, o peso unitário e notas curtas (categoria, raridade, sintonização e custo) são preenchidos automaticamente, a quantidade continua manual e o painel mostra os detalhes e a descrição. Texto livre continua funcionando.
 
 ## Catálogos do SRD 2024 (Open5e)
 
@@ -21,6 +22,7 @@ Os arquivos em `js/data/` são snapshots locais do System Reference Document 5.2
 
 - `js/data/magias-srd-2024.js`: 339 magias. No painel de detalhes, o alcance e a área aparecem em pés com a conversão entre parênteses (ex.: `150 feet (45 m)`, `Sphere · 20 feet (6 m)`), e as distâncias do texto de escalonamento recebem a mesma anotação.
 - `js/data/armas-srd-2024.js`: 38 armas, com dano, tipo, alcance, propriedades e maestria. O alcance aparece em metros (ex.: `150/600 feet (45/180 m)`).
+- `js/data/itens-srd-2024.js` (203 itens comuns, com peso e custo) e `js/data/itens-magicos-srd-2024.js` (760 itens mágicos, com raridade, sintonização e resumo de arma/armadura): o painel mostra categoria, raridade, sintonização, custo, peso, dano/CA quando houver e a descrição; o custo fracionário aparece em sp/pc (ex.: `5 sp`, `1 pc`).
 
 A conversão fica em `js/units.js` e usa a aproximação de D&D: 5 pés = 1,5 m e 1 milha = 1,5 km, com vírgula decimal.
 
@@ -29,6 +31,7 @@ Para regenerar os snapshots (Node 18+, sem dependências):
 ```sh
 node scripts/gerar-magias-srd.mjs
 node scripts/gerar-armas-srd.mjs
+node scripts/gerar-itens-srd.mjs
 ```
 
 Os arquivos gerados são scripts clássicos que registram os dados em `window.Ficha`, porque `fetch` de arquivos locais não funciona via `file://`.
@@ -69,6 +72,9 @@ js/data/magias-srd-2024.js  snapshot das magias do SRD 2024 (gerado)
 js/spells-catalog.js  busca e formatação do catálogo de magias
 js/data/armas-srd-2024.js   snapshot das armas do SRD 2024 (gerado)
 js/weapons-catalog.js busca e formatação do catálogo de armas
+js/data/itens-srd-2024.js   snapshot dos itens comuns do SRD 2024 (gerado)
+js/data/itens-magicos-srd-2024.js snapshot dos itens mágicos do SRD 2024 (gerado)
+js/items-catalog.js   busca, notas e formatação do catálogo de itens
 js/ui.js              renderização das listas, selects, abas, toast
 js/app.js             eventos, formulário e fluxo da interface
 js/pdf/draw.js        paleta, fontes, sanitização WinAnsi e quebra de texto
@@ -78,6 +84,7 @@ js/pdf/export.js      criação do PDF com pdf-lib, cabeçalho/rodapé e downloa
 vendor/pdf-lib.min.js pdf-lib 1.17.1 (MIT)
 scripts/gerar-magias-srd.mjs  gera o snapshot de magias a partir da API Open5e
 scripts/gerar-armas-srd.mjs   gera o snapshot de armas a partir da API Open5e
+scripts/gerar-itens-srd.mjs   gera os snapshots de itens e itens mágicos a partir da API Open5e
 tests/                testes de regras, cálculo, estado e catálogos
 AGENTS.md             sinopse das regras para agentes de IA
 rules/                detalhes sob demanda para agentes (arquitetura, código, testes, git)
@@ -93,6 +100,6 @@ Leia `AGENTS.md` antes de alterar o projeto; os detalhes por tema ficam em `rule
 ## Créditos
 
 - Criador do projeto: Iago da Silva Cândido ([GitHub](https://github.com/iagoscandido) · [LinkedIn](https://www.linkedin.com/in/iago-da-silva-candido/) · [iago.scandido3@gmail.com](mailto:iago.scandido3@gmail.com)).
-- Regras e catálogos (magias e armas): System Reference Document 5.2 (D&D 5e 2024), © Wizards of the Coast, Creative Commons Attribution 4.0. Catálogos obtidos via [Open5e](https://open5e.com).
+- Regras e catálogos (magias, armas e itens): System Reference Document 5.2 (D&D 5e 2024), © Wizards of the Coast, Creative Commons Attribution 4.0. Catálogos obtidos via [Open5e](https://open5e.com).
 - Geração de PDF: [pdf-lib](https://github.com/Hopding/pdf-lib) 1.17.1, licença MIT.
 - D&D e Dungeons & Dragons são marcas da Wizards of the Coast; este projeto é uma ferramenta não oficial de fã.

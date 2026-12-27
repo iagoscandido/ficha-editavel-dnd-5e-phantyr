@@ -11,7 +11,7 @@
 
 ## Interface
 
-- Tudo em pt-BR: rótulos, mensagens, toasts, título e textos de erro. Nomes de domínio no código também em português; termos técnicos consagrados (PDF, AcroForm, JSON) em inglês. Exceção: os textos e nomes das magias vindos do SRD 2024 no catálogo ficam no inglês original, com o crédito CC-BY visível.
+- Tudo em pt-BR: rótulos, mensagens, toasts, título e textos de erro. Nomes de domínio no código também em português; termos técnicos consagrados (PDF, AcroForm, JSON) em inglês. Exceção: os textos, nomes, categorias e raridades vindos do SRD 2024 nos catálogos (magias, armas e itens) ficam no inglês original, com o crédito CC-BY visível; rótulos e resumos da ficha ficam em pt-BR.
 - Sem emojis na interface, no código ou em mensagens.
 - Formulários usam `data-path` para caminhos no estado; listas dinâmicas usam `data-list`/`data-field` e magias usam `data-spell-lines`; campos numéricos levam `data-number`.
 - Valores derivados são exibidos em elementos `[data-output]`; não os grave no estado.
