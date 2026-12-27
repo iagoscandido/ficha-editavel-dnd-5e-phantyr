@@ -1,0 +1,55 @@
+# AGENTS.md
+
+Sinopse das regras deste projeto. Os detalhes vivem em `rules/` e são lidos sob demanda, quando o tema aparecer.
+
+## Projeto
+
+Ficha de personagem de D&D 5e (revisão 2024) editável: HTML, CSS e JavaScript puros, sem build, com visual de pergaminho e interface em pt-BR. Tem 8 abas (Identidade, Atributos, Perícias, Magias, Ataques, Características, Inventário, Anotações), cálculos automáticos, autosave em `localStorage` (`ficha-dnd-5e:v1`, schema 1), export/import JSON e exportação em PDF AcroForm editável (completo ou só a aba ativa). Uso em `README.md`.
+
+## Invariantes
+
+Nunca quebrar sem pedido explícito do usuário:
+
+- HTML/CSS/JS puros: sem build, bundler, framework ou npm em runtime.
+- O app precisa funcionar abrindo `index.html` via `file://`.
+- Scripts clássicos em IIFE pendurados em `window.Ficha`; proibido módulo ES (`import`/`export`) no código do app.
+- Única dependência: `vendor/pdf-lib.min.js` (1.17.1, MIT).
+- Interface, PDF, README, commits e PRs em pt-BR.
+- O estado guarda apenas entradas; calculados são derivados (exceções: `combat.pvMaxManual`, `combat.ac`, `spells.cdManual`, `combat.iniciativaExtra`).
+- No PDF, todo campo é AcroForm editável, com nome único e estável.
+- Créditos ao criador (Iago da Silva Cândido) permanecem na interface, no PDF e no README.
+
+## Confirmar antes de fazer
+
+- Adicionar qualquer dependência vendorizada.
+- Mudar o schema ou a estrutura do `localStorage`.
+- Alterar regras 2024 de cálculo.
+- Redesenhar o tema visual.
+- Apagar arquivos ou funções públicas (`Ficha.*`).
+
+## Comandos
+
+- `node --test tests/` — testes (14 casos).
+- `node --check <arquivo>` — checagem de sintaxe.
+- Abrir `index.html` no browser integrado para conferir a interface.
+
+## Verificação antes de concluir
+
+1. `node --test tests/` passando, com teste novo ou ajustado para toda mudança de regra, cálculo, estado ou PDF.
+2. Interface conferida no browser integrado, sem erros de console.
+3. Se a mudança tocar em `js/pdf/` ou em campos do PDF: gerar o PDF e conferir com `pdfinfo`/`pdftoppm` e reabrindo os campos com pdf-lib.
+
+## Git e PR
+
+- Uma branch por funcionalidade (`feat/`, `fix/`, `docs/`, `refactor/`, `test/`), saindo da `main` sincronizada.
+- Commits pequenos em pt-BR, um por alteração.
+- Push da branch e PR para `main` via `gh`; o agente não faz merge nem push direto na `main`.
+
+## Módulos (ler sob demanda)
+
+| Tema | Arquivo |
+| --- | --- |
+| Arquitetura, estado, regras e PDF | `rules/arquitetura.md` |
+| Código, UI e visual | `rules/codigo.md` |
+| Testes e verificação | `rules/testes.md` |
+| Git, commits e PR | `rules/git.md` |
