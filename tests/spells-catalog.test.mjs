@@ -7,7 +7,7 @@ import vm from 'node:vm';
 
 const rootDir = join(dirname(fileURLToPath(import.meta.url)), '..');
 
-for (const file of ['js/data/magias-srd-2024.js', 'js/spells-catalog.js']) {
+for (const file of ['js/units.js', 'js/data/magias-srd-2024.js', 'js/spells-catalog.js']) {
   const code = readFileSync(join(rootDir, file), 'utf8');
   vm.runInThisContext(code, { filename: file });
 }

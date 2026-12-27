@@ -13,20 +13,25 @@ Abra `index.html` diretamente no navegador (funciona via `file://`, sem servidor
 - Escolher a classe aplica o preset 2024 (salvaguardas, dado de vida, atributo de conjuração e espaços de magia). Trocar o nível recalcula os espaços preservando os gastos. Bruxo usa Magia de Pacto; conjuradores parciais arredondam para cima.
 - Os dados ficam um único personagem no `localStorage` do navegador (`ficha-dnd-5e:v1`, schema 1). **Exportar JSON** gera um backup e **Importar JSON** restaura a ficha. **Nova ficha** limpa os dados após confirmação.
 - Na aba Magias, cada campo sugere as magias do SRD 2024 daquele círculo (catálogo local, funciona offline) e mostra os detalhes da magia escolhida; digitar um nome livre continua funcionando. O estado guarda só o nome.
+- Na aba Ataques, o campo "Ataque" sugere as 38 armas do SRD 2024; ao escolher uma arma pelo nome, dano, tipo, propriedades e maestria são preenchidos automaticamente e o painel mostra os detalhes e as descrições das propriedades. O bônus de ataque continua manual.
 
-## Catálogo de magias (SRD 2024 / Open5e)
+## Catálogos do SRD 2024 (Open5e)
 
-O arquivo `js/data/magias-srd-2024.js` é um snapshot com as 339 magias do System Reference Document 5.2 (D&D 2024), obtido da API [Open5e](https://open5e.com) v2 (`document__key__in=srd-2024`) e distribuído sob CC-BY 4.0. O conteúdo das magias fica no idioma original (inglês); os rótulos da ficha ficam em pt-BR.
+Os arquivos em `js/data/` são snapshots locais do System Reference Document 5.2 (D&D 2024), obtidos da API [Open5e](https://open5e.com) v2 (`document__key__in=srd-2024`) e distribuídos sob CC-BY 4.0. O conteúdo (textos e nomes) fica no idioma original, em inglês; os rótulos da ficha ficam em pt-BR.
 
-No painel de detalhes, o alcance e a área aparecem em pés com a conversão entre parênteses (ex.: `150 feet (45 m)`, `Sphere · 20 feet (6 m)`), e as distâncias do texto de escalonamento recebem a mesma anotação. A conversão usa a aproximação de D&D: 5 pés = 1,5 m e 1 milha = 1,5 km, com vírgula decimal.
+- `js/data/magias-srd-2024.js`: 339 magias. No painel de detalhes, o alcance e a área aparecem em pés com a conversão entre parênteses (ex.: `150 feet (45 m)`, `Sphere · 20 feet (6 m)`), e as distâncias do texto de escalonamento recebem a mesma anotação.
+- `js/data/armas-srd-2024.js`: 38 armas, com dano, tipo, alcance, propriedades e maestria. O alcance aparece em metros (ex.: `150/600 feet (45/180 m)`).
 
-Para regenerar o snapshot (Node 18+, sem dependências):
+A conversão fica em `js/units.js` e usa a aproximação de D&D: 5 pés = 1,5 m e 1 milha = 1,5 km, com vírgula decimal.
+
+Para regenerar os snapshots (Node 18+, sem dependências):
 
 ```sh
 node scripts/gerar-magias-srd.mjs
+node scripts/gerar-armas-srd.mjs
 ```
 
-O arquivo gerado é um script clássico que registra os dados em `window.Ficha`, porque `fetch` de arquivos locais não funciona via `file://`.
+Os arquivos gerados são scripts clássicos que registram os dados em `window.Ficha`, porque `fetch` de arquivos locais não funciona via `file://`.
 
 ## PDF editável
 
@@ -59,8 +64,11 @@ css/                  tokens (pergaminho), base e layout responsivo
 js/rules.js           dados das regras 2024
 js/calc.js            cálculos puros
 js/state.js           estado padrão, normalização, localStorage e JSON
+js/units.js           conversões de pés/milhas para metros/quilômetros
 js/data/magias-srd-2024.js  snapshot das magias do SRD 2024 (gerado)
 js/spells-catalog.js  busca e formatação do catálogo de magias
+js/data/armas-srd-2024.js   snapshot das armas do SRD 2024 (gerado)
+js/weapons-catalog.js busca e formatação do catálogo de armas
 js/ui.js              renderização das listas, selects, abas, toast
 js/app.js             eventos, formulário e fluxo da interface
 js/pdf/draw.js        paleta, fontes, sanitização WinAnsi e quebra de texto
@@ -69,7 +77,8 @@ js/pdf/sections.js    blocos de cada aba (campos, tabelas, caixas)
 js/pdf/export.js      criação do PDF com pdf-lib, cabeçalho/rodapé e download
 vendor/pdf-lib.min.js pdf-lib 1.17.1 (MIT)
 scripts/gerar-magias-srd.mjs  gera o snapshot de magias a partir da API Open5e
-tests/                testes de regras, cálculo, estado e catálogo de magias
+scripts/gerar-armas-srd.mjs   gera o snapshot de armas a partir da API Open5e
+tests/                testes de regras, cálculo, estado e catálogos
 AGENTS.md             sinopse das regras para agentes de IA
 rules/                detalhes sob demanda para agentes (arquitetura, código, testes, git)
 .github/pull_request_template.md  template de descrição de PR
@@ -84,6 +93,6 @@ Leia `AGENTS.md` antes de alterar o projeto; os detalhes por tema ficam em `rule
 ## Créditos
 
 - Criador do projeto: Iago da Silva Cândido ([GitHub](https://github.com/iagoscandido) · [LinkedIn](https://www.linkedin.com/in/iago-da-silva-candido/) · [iago.scandido3@gmail.com](mailto:iago.scandido3@gmail.com)).
-- Regras e catálogo de magias: System Reference Document 5.2 (D&D 5e 2024), © Wizards of the Coast, Creative Commons Attribution 4.0. Catálogo obtido via [Open5e](https://open5e.com).
+- Regras e catálogos (magias e armas): System Reference Document 5.2 (D&D 5e 2024), © Wizards of the Coast, Creative Commons Attribution 4.0. Catálogos obtidos via [Open5e](https://open5e.com).
 - Geração de PDF: [pdf-lib](https://github.com/Hopding/pdf-lib) 1.17.1, licença MIT.
 - D&D e Dungeons & Dragons são marcas da Wizards of the Coast; este projeto é uma ferramenta não oficial de fã.
