@@ -4,7 +4,7 @@ Sinopse das regras deste projeto. Os detalhes vivem em `rules/` e são lidos sob
 
 ## Projeto
 
-Ficha de personagem de D&D 5e (revisão 2024) editável: HTML, CSS e JavaScript puros, sem build, com visual de pergaminho e interface em pt-BR, com catálogos locais de magias, armas e itens do SRD 2024 (Open5e) e lista de subclasses do PHB 2024 por classe. Tem 8 abas (Identidade, Atributos, Perícias, Magias, Ataques, Características, Inventário, Anotações), cálculos automáticos, autosave em `localStorage` (`ficha-dnd-5e:v1`, schema 1), export/import JSON e exportação em PDF AcroForm editável (completo ou só a aba ativa). Uso em `README.md`.
+Ficha de personagem de D&D 5e (revisão 2024) editável: HTML, CSS e JavaScript puros, sem build, com visual de pergaminho e interface em pt-BR, com catálogos locais de magias, armas e itens do SRD 2024 (Open5e) e catálogo JSON de classes/subclasses do PHB 2024 (`js/data/classes/`). Tem 8 abas (Identidade, Atributos, Perícias, Magias, Ataques, Características, Inventário, Anotações), cálculos automáticos, autosave em `localStorage` (`ficha-dnd-5e:v1`, schema 1), export/import JSON e exportação em PDF AcroForm editável (completo ou só a aba ativa). Uso em `README.md`.
 
 ## Invariantes
 
@@ -16,6 +16,7 @@ Nunca quebrar sem pedido explícito do usuário:
 - `vendor/pdf-lib.min.js` (1.17.1, MIT) continua script clássico, acessado pelo global `PDFLib`.
 - `package.json` existe só para os testes Node (`"type": "module"`, sem dependências).
 - Somente o proprietário do projeto decide sobre recursos do projeto (código, dados e catálogos); mudanças entram por branch + PR aprovada por ele.
+- Classes e subclasses vivem em JSON (`js/data/classes/`), validadas por `js/classes-contract.js`; adicionar classe/subclasse não deve exigir mudança de JavaScript.
 - Interface, PDF, README, commits e PRs em pt-BR.
 - O estado guarda apenas entradas; calculados são derivados (exceções: `combat.pvMaxManual`, `combat.ac`, `spells.cdManual`, `combat.iniciativaExtra`).
 - No PDF, todo campo é AcroForm editável, com nome único e estável.
@@ -31,7 +32,7 @@ Nunca quebrar sem pedido explícito do usuário:
 
 ## Comandos
 
-- `node --test tests/` — testes (44 casos).
+- `node --test tests/` — testes (54 casos).
 - `node scripts/gerar-magias-srd.mjs` — regenera `js/data/magias-srd-2024.js` a partir da API Open5e (não roda no app).
 - `node scripts/gerar-armas-srd.mjs` — regenera `js/data/armas-srd-2024.js` a partir da API Open5e (não roda no app).
 - `node scripts/gerar-itens-srd.mjs` — regenera `js/data/itens-srd-2024.js` e `js/data/itens-magicos-srd-2024.js` a partir da API Open5e (não roda no app).
