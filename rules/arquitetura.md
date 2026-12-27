@@ -27,7 +27,19 @@ js/classes-contract.js contrato de uma classe: validateClassEntry (puro)
 js/classes-catalog.js  validateClassPack + createCatalog (puros)
 js/classes-loader.js   loadClassesCatalog(root): fetch do manifesto e dos pacotes
 js/classes-store.js    catálogo em uso pela aplicação (setCatalog + consultas; erros de validação ficam no catálogo, não no store)
-js/ui.js              renderização das listas/selects/abas e atualização dos valores derivados
+js/ui.js              fachada da camada de DOM (fillForm + API usada pelo app)
+js/dom.js             helpers de DOM e de caminho no estado (query, escapeHtml, getPath…)
+js/format.js          formatações simples (libras e ordinal de círculo)
+js/ui-cells.js        montadores de células e opções dos formulários
+js/ui-identity.js     selects estáticos, perícias e subclasse
+js/ui-attacks.js      linhas, datalist e painel de armas
+js/ui-inventory.js    linhas, datalist e painel de itens
+js/ui-lists.js        listas dinâmicas (ataques, características, inventário)
+js/ui-spells.js       círculos de magia e linhas de magia
+js/ui-spell-detail.js painel de detalhes da magia escolhida
+js/ui-derived.js      valores derivados exibidos nos [data-output]
+js/ui-sync.js         sincronização de campos, checkboxes e espaços
+js/ui-tabs.js         abas, toast e status de salvamento
 js/app.js             eventos, formulário, presets de classe e fluxo da interface
 js/pdf/draw.js        constantes A4, paleta, sanitização WinAnsi e quebra de texto
 js/pdf/compose.js     compositor de blocos com paginação automática
