@@ -2,6 +2,8 @@
 
 Ficha editável em HTML, CSS e JavaScript puros, com visual de pergaminho, salvamento automático no navegador e exportação para PDF editável (AcroForm).
 
+Criado por **Iago da Silva Cândido** — [GitHub](https://github.com/iagoscandido) · [LinkedIn](https://www.linkedin.com/in/iago-da-silva-candido/) · [iago.scandido3@gmail.com](mailto:iago.scandido3@gmail.com).
+
 ## Como usar
 
 Abra `index.html` diretamente no navegador (funciona via `file://`, sem servidor e sem build).
@@ -56,6 +58,7 @@ Scripts são IIFEs clássicos (sem módulos ES) para funcionar em `file://`.
 
 ## Créditos
 
+- Criador do projeto: Iago da Silva Cândido ([GitHub](https://github.com/iagoscandido) · [LinkedIn](https://www.linkedin.com/in/iago-da-silva-candido/) · [iago.scandido3@gmail.com](mailto:iago.scandido3@gmail.com)).
 - Regras: System Reference Document 5.2 (D&D 5e 2024), Creative Commons Attribution 4.0.
 - Geração de PDF: [pdf-lib](https://github.com/Hopding/pdf-lib) 1.17.1, licença MIT.
 - D&D e Dungeons & Dragons são marcas da Wizards of the Coast; este projeto é uma ferramenta não oficial de fã.

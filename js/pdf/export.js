@@ -10,6 +10,21 @@
   var compose = pdf.compose;
   var sections = pdf.sections;
 
+  var CREATOR = {
+    name: 'Iago da Silva Cândido',
+    github: 'https://github.com/iagoscandido',
+    linkedin: 'https://www.linkedin.com/in/iago-da-silva-candido/',
+    email: 'iago.scandido3@gmail.com'
+  };
+
+  var FOOTER_SEGMENTS = [
+    { text: 'Criado por ' + CREATOR.name + ' · ' },
+    { text: 'github.com/iagoscandido', url: CREATOR.github },
+    { text: ' · ' },
+    { text: 'linkedin.com/in/iago-da-silva-candido', url: CREATOR.linkedin },
+    { text: ' · SRD 5.2 (CC-BY-4.0)' }
+  ];
+
   function loadPdfLib() {
     if (!root.PDFLib) {
       throw new Error('pdf-lib não carregado (vendor/pdf-lib.min.js).');
@@ -190,15 +205,51 @@
       return page;
     }
 
+    function addLink(page, url, x, y, width, height) {
+      var context = doc.context;
+      var annotation = context.register(
+        context.obj({
+          Type: 'Annot',
+          Subtype: 'Link',
+          Rect: [x, y, x + width, y + height],
+          Border: [0, 0, 0],
+          F: 4,
+          A: { Type: 'Action', S: 'URI', URI: PDFLib.PDFString.of(url) }
+        })
+      );
+      var annots = page.node.Annots();
+      if (!annots) {
+        annots = context.obj([]);
+        page.node.set(PDFLib.PDFName.of('Annots'), annots);
+      }
+      annots.push(annotation);
+    }
+
     function drawFooters() {
       var total = pages.length;
-      var footerLeft = 'Ficha de Personagem · D&D 5e (2024) · Regras: SRD 5.2 (CC-BY-4.0)';
+      var footerFont = font('labelRegular');
+      var footerSize = 7;
+
       pages.forEach(function (page, index) {
         line(page, margin.left, 28, pageWidth - margin.right, 28, { color: 'line', width: 0.5 });
-        text(page, footerLeft, margin.left, 17, { font: 'labelRegular', size: 7, color: 'inkFaint' });
+
+        var cursorX = margin.left;
+        FOOTER_SEGMENTS.forEach(function (segment) {
+          var segmentWidth = footerFont.widthOfTextAtSize(segment.text, footerSize);
+          if (segment.url) addLink(page, segment.url, cursorX, 15, segmentWidth, 10);
+          page.drawText(segment.text, {
+            x: cursorX,
+            y: 17,
+            size: footerSize,
+            font: footerFont,
+            color: color(segment.url ? 'accent' : 'inkFaint')
+          });
+          cursorX += segmentWidth;
+        });
+
         text(page, 'Página ' + (index + 1) + ' de ' + total, margin.left, 17, {
           font: 'labelRegular',
-          size: 7,
+          size: footerSize,
           color: 'inkFaint',
           align: 'right',
           width: contentWidth
@@ -243,9 +294,10 @@
     context.drawFooters();
 
     doc.setTitle('Ficha de Personagem — ' + (state.identity.nome || 'Sem nome'));
-    doc.setAuthor('Ficha D&D 5e (2024)');
-    doc.setCreator('Ficha D&D 5e (2024) · pdf-lib');
+    doc.setAuthor(CREATOR.name);
+    doc.setCreator('Ficha de Personagem D&D 5e (2024) · ' + CREATOR.name + ' · pdf-lib');
     doc.setSubject('Ficha de personagem editável de D&D 5e (2024)');
+    doc.setKeywords([CREATOR.github, CREATOR.linkedin, CREATOR.email]);
 
     var bytes = await doc.save();
     var fileName = 'ficha-' + slugify(state.identity.nome) + '-' + fileSuffix + '.pdf';
@@ -256,4 +308,5 @@
   pdf.exportPdf = exportPdf;
   pdf.downloadBlob = downloadBlob;
   pdf.slugify = slugify;
+  pdf.CREATOR = CREATOR;
 })(typeof window !== 'undefined' ? window : globalThis);
