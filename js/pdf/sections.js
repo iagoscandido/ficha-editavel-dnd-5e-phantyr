@@ -5,6 +5,7 @@
 import * as rules from '../rules.js';
 import { calc } from '../calc.js';
 import { draw } from './draw.js';
+import { classes } from '../classes-store.js';
 
 var GAP_X = 8;
 var FIELD_HEIGHT = 18;
@@ -19,7 +20,7 @@ function ordinal(circle) {
 
 function identityLine(state) {
   var level = calc.clamp(Math.round(calc.toNumber(state.identity.nivel, 1)), 1, 20);
-  var cls = rules.CLASS_BY_KEY[state.identity.classe];
+  var cls = classes.byKey(state.identity.classe);
   var parts = [String(state.identity.nome || '').trim() || 'Sem nome'];
   parts.push((cls ? cls.label : 'Sem classe') + ' nível ' + level);
   if (String(state.identity.especie || '').trim()) parts.push(state.identity.especie.trim());
@@ -507,7 +508,7 @@ function featuresBlock(features, options) {
 
 function buildIdentidade(state) {
   var identity = state.identity;
-  var cls = rules.CLASS_BY_KEY[identity.classe];
+  var cls = classes.byKey(identity.classe);
   var spell = calc.spellcasting(state);
   var level = calc.clamp(Math.round(calc.toNumber(identity.nivel, 1)), 1, 20);
 
@@ -558,7 +559,7 @@ function buildAtributos(state) {
     return ability.key;
   });
 
-  var cls = rules.CLASS_BY_KEY[state.identity.classe];
+  var cls = classes.byKey(state.identity.classe);
   var level = calc.clamp(Math.round(calc.toNumber(state.identity.nivel, 1)), 1, 20);
   var hitPoints = calc.maxHitPoints(state);
   var autoHitPoints = calc.averageHitPoints(state);
@@ -653,7 +654,7 @@ function buildMagias(state) {
   var blocks = [];
   var identity = state.identity;
   var spell = calc.spellcasting(state);
-  var cls = rules.CLASS_BY_KEY[identity.classe];
+  var cls = classes.byKey(identity.classe);
   var level = calc.clamp(Math.round(calc.toNumber(identity.nivel, 1)), 1, 20);
   var totalSlots = 0;
   var activeCircles = [];

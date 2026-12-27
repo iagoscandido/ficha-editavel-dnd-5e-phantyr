@@ -1,11 +1,11 @@
 /*
  * Orquestração da aplicação: estado, eventos, persistência, importação/exportação e PDF.
  */
-import * as rules from './rules.js';
 import { calc } from './calc.js';
 import { state as stateModule } from './state.js';
 import { ui } from './ui.js';
-import { subclasses } from './subclasses.js';
+import { classes, setCatalog } from './classes-store.js';
+import { loadClassesCatalog } from './classes-loader.js';
 import { weaponsCatalog } from './weapons-catalog.js';
 import { itemsCatalog } from './items-catalog.js';
 import * as pdf from './pdf/export.js';
@@ -64,7 +64,7 @@ function applySlotsFromClass(resetUsed) {
 }
 
 function applyClassPreset() {
-  var cls = rules.CLASS_BY_KEY[state.identity.classe] || null;
+  var cls = classes.byKey(state.identity.classe);
   Object.keys(state.saves.prof).forEach(function (ability) {
     state.saves.prof[ability] = false;
   });
@@ -106,7 +106,7 @@ function handlePathField(element) {
 
 function handleSubclassSelect(element) {
   var custom = query('#f-subclasse-outra');
-  var catalog = subclasses;
+  var catalog = classes;
   if (!custom || !catalog) return;
   if (element.value === catalog.CUSTOM_VALUE) {
     state.identity.subclasse = '';
@@ -470,7 +470,12 @@ function bindDataActions() {
 // Inicialização
 // ---------------------------------------------------------------------------
 
-function init() {
+async function init() {
+  try {
+    setCatalog(await loadClassesCatalog());
+  } catch (error) {
+    ui.showToast('Catálogo de classes não carregou: ' + error.message, 'error');
+  }
   ui.populateSelects();
   ui.initTabs();
 

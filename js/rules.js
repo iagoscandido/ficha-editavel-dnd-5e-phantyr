@@ -1,6 +1,7 @@
 /*
  * Tabelas de regras do D&D 5e 2024 (SRD 5.2).
  * Módulo ES: exporta as tabelas usadas por cálculo, estado, UI e PDF.
+ * Classes e subclasses ficam no catálogo JSON (js/data/classes/) lido por js/classes-store.js.
  */
 var ABILITIES = [
   { key: 'for', label: 'Força', short: 'FOR' },
@@ -98,111 +99,6 @@ var PACT_MAGIC_BY_LEVEL = [
   [4, 5]
 ];
 
-// As 12 classes do PHB 2024. `caster` é null, 'full', 'half' ou 'pact'.
-var CLASSES = [
-  {
-    key: 'barbaro',
-    label: 'Bárbaro',
-    hitDie: 12,
-    saves: ['for', 'con'],
-    spellAbility: null,
-    caster: null
-  },
-  {
-    key: 'bardo',
-    label: 'Bardo',
-    hitDie: 8,
-    saves: ['des', 'car'],
-    spellAbility: 'car',
-    caster: 'full'
-  },
-  {
-    key: 'bruxo',
-    label: 'Bruxo',
-    hitDie: 8,
-    saves: ['sab', 'car'],
-    spellAbility: 'car',
-    caster: 'pact'
-  },
-  {
-    key: 'clerigo',
-    label: 'Clérigo',
-    hitDie: 8,
-    saves: ['sab', 'car'],
-    spellAbility: 'sab',
-    caster: 'full'
-  },
-  {
-    key: 'druida',
-    label: 'Druida',
-    hitDie: 8,
-    saves: ['int', 'sab'],
-    spellAbility: 'sab',
-    caster: 'full'
-  },
-  {
-    key: 'feiticeiro',
-    label: 'Feiticeiro',
-    hitDie: 6,
-    saves: ['con', 'car'],
-    spellAbility: 'car',
-    caster: 'full'
-  },
-  {
-    key: 'guerreiro',
-    label: 'Guerreiro',
-    hitDie: 10,
-    saves: ['for', 'con'],
-    spellAbility: null,
-    caster: null
-  },
-  {
-    key: 'ladino',
-    label: 'Ladino',
-    hitDie: 8,
-    saves: ['des', 'int'],
-    spellAbility: null,
-    caster: null
-  },
-  {
-    key: 'mago',
-    label: 'Mago',
-    hitDie: 6,
-    saves: ['int', 'sab'],
-    spellAbility: 'int',
-    caster: 'full'
-  },
-  {
-    key: 'monge',
-    label: 'Monge',
-    hitDie: 8,
-    saves: ['for', 'des'],
-    spellAbility: null,
-    caster: null
-  },
-  {
-    key: 'paladino',
-    label: 'Paladino',
-    hitDie: 10,
-    saves: ['sab', 'car'],
-    spellAbility: 'car',
-    caster: 'half'
-  },
-  {
-    key: 'patrulheiro',
-    label: 'Patrulheiro',
-    hitDie: 10,
-    saves: ['for', 'des'],
-    spellAbility: 'sab',
-    caster: 'half'
-  }
-];
-
-var CLASS_BY_KEY = {};
-CLASSES.forEach(function (cls) {
-  CLASS_BY_KEY[cls.key] = cls;
-});
-
 var SIZES = ['Minúsculo', 'Pequeno', 'Médio', 'Grande', 'Enorme', 'Imenso'];
 
 var ALIGNMENTS = [
@@ -229,8 +125,6 @@ SKILLS,
 SKILL_LABELS,
 FULL_CASTER_SLOTS,
 PACT_MAGIC_BY_LEVEL,
-CLASSES,
-CLASS_BY_KEY,
 SIZES,
 ALIGNMENTS,
 COINS_PER_POUND

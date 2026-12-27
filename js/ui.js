@@ -7,7 +7,7 @@ import { calc } from './calc.js';
 import { spellsCatalog } from './spells-catalog.js';
 import { weaponsCatalog } from './weapons-catalog.js';
 import { itemsCatalog } from './items-catalog.js';
-import { subclasses } from './subclasses.js';
+import { classes } from './classes-store.js';
 
 var TAB_KEYS = ['identidade', 'atributos', 'pericias', 'magias', 'ataques', 'caracteristicas', 'inventario', 'anotacoes'];
 var CIRCLES = [1, 2, 3, 4, 5, 6, 7, 8, 9];
@@ -63,7 +63,7 @@ function optionList(items, placeholder) {
 }
 
 function populateSelects() {
-  var classes = rules.CLASSES.map(function (cls) {
+  var classOptions = classes.all().map(function (cls) {
     return { value: cls.key, label: cls.label };
   });
   var abilities = rules.ABILITIES.map(function (ability) {
@@ -77,7 +77,7 @@ function populateSelects() {
   });
 
   var sources = {
-    classes: optionList(classes, '— Nenhuma —'),
+    classes: optionList(classOptions, '— Nenhuma —'),
     abilities: optionList(abilities, '— Nenhuma —'),
     sizes: optionList(sizes, ''),
     alignments: optionList(alignments, '—')
@@ -436,8 +436,8 @@ function renderSubclass(state) {
   var select = query('[data-subclass-select]');
   var custom = query('#f-subclasse-outra');
   if (!select || !custom) return;
-  var catalog = subclasses;
-  var customValue = catalog ? catalog.CUSTOM_VALUE : '__outra__';
+  var catalog = classes;
+  var customValue = catalog.CUSTOM_VALUE;
   var classKey = state.identity.classe || '';
   var value = state.identity.subclasse || '';
 
@@ -527,7 +527,7 @@ function setControlValue(element, value) {
 function derivedOutputs(state) {
   var values = {};
   var identity = state.identity;
-  var cls = rules.CLASS_BY_KEY[identity.classe];
+  var cls = classes.byKey(identity.classe);
   var level = calc.clamp(Math.round(calc.toNumber(identity.nivel, 1)), 1, 20);
   var spellcasting = calc.spellcasting(state);
   var prof = calc.proficiencyBonus(identity.nivel);
