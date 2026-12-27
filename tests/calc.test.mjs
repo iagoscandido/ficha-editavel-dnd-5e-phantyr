@@ -1,18 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
-import { fileURLToPath } from 'node:url';
-import { dirname, join } from 'node:path';
-import vm from 'node:vm';
-
-const rootDir = join(dirname(fileURLToPath(import.meta.url)), '..');
-
-for (const file of ['js/rules.js', 'js/calc.js', 'js/state.js']) {
-  const code = readFileSync(join(rootDir, file), 'utf8');
-  vm.runInThisContext(code, { filename: file });
-}
-
-const { rules, calc, state: stateModule } = globalThis.Ficha;
+import * as rules from '../js/rules.js';
+import { calc } from '../js/calc.js';
+import { state as stateModule } from '../js/state.js';
 
 function makeState(patch = {}) {
   const state = stateModule.createDefaultState();

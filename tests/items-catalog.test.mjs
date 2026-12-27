@@ -1,23 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
-import { fileURLToPath } from 'node:url';
-import { dirname, join } from 'node:path';
-import vm from 'node:vm';
-
-const rootDir = join(dirname(fileURLToPath(import.meta.url)), '..');
-
-for (const file of [
-  'js/units.js',
-  'js/data/itens-srd-2024.js',
-  'js/data/itens-magicos-srd-2024.js',
-  'js/items-catalog.js'
-]) {
-  const code = readFileSync(join(rootDir, file), 'utf8');
-  vm.runInThisContext(code, { filename: file });
-}
-
-const { itemsCatalog, SRD_ITEMS, SRD_MAGIC_ITEMS, SRD_ITEMS_META, SRD_MAGIC_ITEMS_META } = globalThis.Ficha;
+import { itemsCatalog } from '../js/items-catalog.js';
+import { SRD_ITEMS, SRD_ITEMS_META } from '../js/data/itens-srd-2024.js';
+import { SRD_MAGIC_ITEMS, SRD_MAGIC_ITEMS_META } from '../js/data/itens-magicos-srd-2024.js';
 
 test('snapshots do SRD 2024 carregam com metadados e nomes únicos', () => {
   assert.equal(SRD_ITEMS.length, 203);
