@@ -32,17 +32,17 @@ Nunca quebrar sem pedido explícito do usuário:
 
 ## Comandos
 
-- `node --test tests/` — testes (54 casos).
+- `node --test tests/*.test.mjs` — testes (54 casos).
 - `node scripts/gerar-magias-srd.mjs` — regenera `js/data/magias-srd-2024.js` a partir da API Open5e (não roda no app).
 - `node scripts/gerar-armas-srd.mjs` — regenera `js/data/armas-srd-2024.js` a partir da API Open5e (não roda no app).
 - `node scripts/gerar-itens-srd.mjs` — regenera `js/data/itens-srd-2024.js` e `js/data/itens-magicos-srd-2024.js` a partir da API Open5e (não roda no app).
 - `node --check <arquivo>` — checagem de sintaxe.
 - `python3 -m http.server 8000` na raiz — servidor local para conferir a interface em `http://localhost:8000` (módulos ES exigem HTTP).
-- CI: `.github/workflows/tests.yml` roda `node --test tests/` em push para `main` e em todo PR.
+- CI: `.github/workflows/tests.yml` roda `node --test tests/*.test.mjs` em push para `main` e em todo PR.
 
 ## Verificação antes de concluir
 
-1. `node --test tests/` passando, com teste novo ou ajustado para toda mudança de regra, cálculo, estado ou PDF.
+1. `node --test tests/*.test.mjs` passando, com teste novo ou ajustado para toda mudança de regra, cálculo, estado ou PDF.
 2. Interface conferida no browser (servidor local), sem erros de console.
 3. Se a mudança tocar em `js/pdf/` ou em campos do PDF: gerar o PDF e conferir com `pdfinfo`/`pdftoppm` e reabrindo os campos com pdf-lib.
 

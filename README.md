@@ -67,7 +67,7 @@ Tabelas em `js/rules.js`: 6 atributos, 18 perícias, bônus de proficiência por
 Cálculos em `js/calc.js` com testes em `tests/calc.test.mjs`:
 
 ```sh
-node --test tests/
+node --test tests/*.test.mjs
 ```
 
 ## Estrutura

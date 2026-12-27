@@ -44,7 +44,7 @@ tests/classes-loader.test.mjs   testes do loader com fetch simulado
 tests/helpers/catalog.mjs       lê manifesto/pacotes do disco e injeta no store
 vendor/               pdf-lib 1.17.1
 package.json        só para os testes Node ("type": "module", sem dependências)
-.github/workflows/tests.yml  CI: node --test tests/ em push/PR
+.github/workflows/tests.yml  CI: node --test tests/*.test.mjs em push/PR
 LICENSE             MIT (código do projeto)
 ```
 

@@ -2,7 +2,7 @@
 
 ## Testes automatizados
 
-- Ferramenta: `node --test tests/`, usando `node:test` e `node:assert/strict`. Sem dependências novas.
+- Ferramenta: `node --test tests/*.test.mjs`, usando `node:test` e `node:assert/strict`. Sem dependências novas.
 - Os testes importam os módulos direto (`import { calc } from '../js/calc.js'`); `package.json` com `"type": "module"` faz o Node tratar os `.js` do app como módulos ES. Sem `vm` nem globais.
 - `tests/spells-catalog.test.mjs` cobre integridade do snapshot (339 magias, nomes únicos, metadados CC-BY), `byName`, `byLevel`, `search`, formatação de componentes/rótulos e conversões métricas (`metricRange`, `metricArea`, `annotateDistances`).
 - `tests/weapons-catalog.test.mjs` cobre o snapshot (38 armas), `byName`, `search`, `attackDefaults` (propriedades com detalhes e maestria separada), `rangeText` com metros, `weaponClass` e rótulos.
@@ -16,7 +16,7 @@
 
 ## Verificação da interface
 
-1. `node --test tests/` deve passar por completo.
+1. `node --test tests/*.test.mjs` deve passar por completo.
 2. `node --check` nos arquivos alterados.
 3. Suba um servidor local (`python3 -m http.server 8000` na raiz) e abra `http://localhost:8000`; módulos ES não carregam via `file://`. Confira erros de console e, quando mexer em layout, tire screenshot.
 4. O `localStorage` do browser integrado é separado do Chrome headless; para testar a partir de ficha vazia, limpe a chave `ficha-dnd-5e:v1`.
@@ -37,5 +37,5 @@ Quando a mudança tocar em `js/pdf/` ou em campos do PDF, gere os PDFs e confira
 
 - `node` (com `node:test`), `google-chrome`, `firefox`, `pdftoppm`, `pdfinfo`, `gs`.
 - `qpdf`, `pdftk` e bibliotecas Python de PDF não estão instalados.
-- CI: `.github/workflows/tests.yml` roda `node --test tests/` em push para `main` e em todo PR (Node 22).
+- CI: `.github/workflows/tests.yml` roda `node --test tests/*.test.mjs` em push para `main` e em todo PR (Node 22).
 - Artefatos temporários (perfis do Chrome, downloads, screenshots, scripts de teste) ficam em `/tmp/opencode`, nunca no repositório.
