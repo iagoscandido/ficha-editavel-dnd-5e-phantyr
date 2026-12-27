@@ -1,0 +1,9 @@
+{
+  "name": "ficha-dnd-5e",
+  "private": true,
+  "type": "module",
+  "description": "Ficha de personagem editável de D&D 5e (2024) em HTML, CSS e JS puros.",
+  "scripts": {
+    "test": "node --test tests/"
+  }
+}
