@@ -37,4 +37,5 @@ Quando a mudança tocar em `js/pdf/` ou em campos do PDF, gere os PDFs e confira
 
 - `node` (com `node:test`), `google-chrome`, `firefox`, `pdftoppm`, `pdfinfo`, `gs`.
 - `qpdf`, `pdftk` e bibliotecas Python de PDF não estão instalados.
+- CI: `.github/workflows/tests.yml` roda `node --test tests/` em push para `main` e em todo PR (Node 22).
 - Artefatos temporários (perfis do Chrome, downloads, screenshots, scripts de teste) ficam em `/tmp/opencode`, nunca no repositório.

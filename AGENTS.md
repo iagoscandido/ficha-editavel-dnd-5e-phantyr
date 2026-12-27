@@ -38,6 +38,7 @@ Nunca quebrar sem pedido explícito do usuário:
 - `node scripts/gerar-itens-srd.mjs` — regenera `js/data/itens-srd-2024.js` e `js/data/itens-magicos-srd-2024.js` a partir da API Open5e (não roda no app).
 - `node --check <arquivo>` — checagem de sintaxe.
 - `python3 -m http.server 8000` na raiz — servidor local para conferir a interface em `http://localhost:8000` (módulos ES exigem HTTP).
+- CI: `.github/workflows/tests.yml` roda `node --test tests/` em push para `main` e em todo PR.
 
 ## Verificação antes de concluir
 

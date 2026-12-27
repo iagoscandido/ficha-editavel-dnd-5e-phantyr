@@ -107,6 +107,7 @@ package.json          só para os testes Node (`"type": "module"`, sem dependên
 AGENTS.md             sinopse das regras para agentes de IA
 rules/                detalhes sob demanda para agentes (arquitetura, contratos, código, testes, git)
 .github/pull_request_template.md  template de descrição de PR
+.github/workflows/tests.yml      CI: roda os testes em push para main e em todo PR
 ```
 
 `index.html` carrega `vendor/pdf-lib.min.js` como script clássico (global `PDFLib`) e, depois, um único `<script type="module" src="js/app.js">`; o resto do grafo de módulos é resolvido pelo navegador por `import`/`export`. Os testes Node importam os mesmos arquivos direto, sem `vm`.
@@ -116,6 +117,13 @@ rules/                detalhes sob demanda para agentes (arquitetura, contratos,
 Leia `AGENTS.md` antes de alterar o projeto; os detalhes por tema ficam em `rules/` e são lidos quando o assunto aparece.
 
 Somente o proprietário do projeto decide sobre os recursos do projeto (código, dados e catálogos): qualquer mudança entra por branch e PR aprovados por ele.
+
+## Licença
+
+- Código do projeto: MIT (arquivo `LICENSE`).
+- Dados do SRD 5.2 (magias, armas e itens): CC-BY 4.0, © Wizards of the Coast (créditos abaixo e nos cabeçalhos dos snapshots).
+- `vendor/pdf-lib.min.js`: pdf-lib 1.17.1, MIT.
+- Nomes das subclasses do PHB 2024: © Wizards of the Coast; o projeto guarda apenas a lista de nomes.
 
 ## Créditos
 
