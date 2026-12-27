@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "packs": [
+    {
+      "id": "srd-2024",
+      "file": "srd-2024.json",
+      "meta": {
+        "source": "Player's Handbook (2024)",
+        "license": "Nomes das subclasses: © Wizards of the Coast; dados mecânicos: SRD 5.2 (CC-BY 4.0)"
+      }
+    }
+  ]
+}

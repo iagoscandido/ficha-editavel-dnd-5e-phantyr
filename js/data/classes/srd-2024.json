@@ -1,0 +1,215 @@
+{
+  "id": "srd-2024",
+  "meta": {
+    "source": "Player's Handbook (2024)",
+    "scope": "Classes e subclasses das 12 classes da ficha",
+    "license": "Nomes das subclasses: © Wizards of the Coast; dados mecânicos: SRD 5.2 (CC-BY 4.0)",
+    "note": "Subclasses: apenas nomes, sem descrições nem características; não fazem parte do SRD 5.2."
+  },
+  "classes": [
+    {
+      "key": "barbaro",
+      "label": "Bárbaro",
+      "hitDie": 12,
+      "saves": [
+        "for",
+        "con"
+      ],
+      "spellAbility": null,
+      "caster": null,
+      "subclasses": [
+        "Path of the Berserker",
+        "Path of the Wild Heart",
+        "Path of the World Tree",
+        "Path of the Zealot"
+      ]
+    },
+    {
+      "key": "bardo",
+      "label": "Bardo",
+      "hitDie": 8,
+      "saves": [
+        "des",
+        "car"
+      ],
+      "spellAbility": "car",
+      "caster": "full",
+      "subclasses": [
+        "College of Dance",
+        "College of Glamour",
+        "College of Lore",
+        "College of Valor"
+      ]
+    },
+    {
+      "key": "bruxo",
+      "label": "Bruxo",
+      "hitDie": 8,
+      "saves": [
+        "sab",
+        "car"
+      ],
+      "spellAbility": "car",
+      "caster": "pact",
+      "subclasses": [
+        "Archfey Patron",
+        "Celestial Patron",
+        "Fiend Patron",
+        "Great Old One Patron"
+      ]
+    },
+    {
+      "key": "clerigo",
+      "label": "Clérigo",
+      "hitDie": 8,
+      "saves": [
+        "sab",
+        "car"
+      ],
+      "spellAbility": "sab",
+      "caster": "full",
+      "subclasses": [
+        "Life Domain",
+        "Light Domain",
+        "Trickery Domain",
+        "War Domain"
+      ]
+    },
+    {
+      "key": "druida",
+      "label": "Druida",
+      "hitDie": 8,
+      "saves": [
+        "int",
+        "sab"
+      ],
+      "spellAbility": "sab",
+      "caster": "full",
+      "subclasses": [
+        "Circle of the Land",
+        "Circle of the Moon",
+        "Circle of the Sea",
+        "Circle of the Stars"
+      ]
+    },
+    {
+      "key": "feiticeiro",
+      "label": "Feiticeiro",
+      "hitDie": 6,
+      "saves": [
+        "con",
+        "car"
+      ],
+      "spellAbility": "car",
+      "caster": "full",
+      "subclasses": [
+        "Aberrant Sorcery",
+        "Clockwork Sorcery",
+        "Draconic Sorcery",
+        "Wild Magic Sorcery"
+      ]
+    },
+    {
+      "key": "guerreiro",
+      "label": "Guerreiro",
+      "hitDie": 10,
+      "saves": [
+        "for",
+        "con"
+      ],
+      "spellAbility": null,
+      "caster": null,
+      "subclasses": [
+        "Battle Master",
+        "Champion",
+        "Eldritch Knight",
+        "Psi Warrior"
+      ]
+    },
+    {
+      "key": "ladino",
+      "label": "Ladino",
+      "hitDie": 8,
+      "saves": [
+        "des",
+        "int"
+      ],
+      "spellAbility": null,
+      "caster": null,
+      "subclasses": [
+        "Arcane Trickster",
+        "Assassin",
+        "Soulknife",
+        "Thief"
+      ]
+    },
+    {
+      "key": "mago",
+      "label": "Mago",
+      "hitDie": 6,
+      "saves": [
+        "int",
+        "sab"
+      ],
+      "spellAbility": "int",
+      "caster": "full",
+      "subclasses": [
+        "Abjurer",
+        "Diviner",
+        "Evoker",
+        "Illusionist"
+      ]
+    },
+    {
+      "key": "monge",
+      "label": "Monge",
+      "hitDie": 8,
+      "saves": [
+        "for",
+        "des"
+      ],
+      "spellAbility": null,
+      "caster": null,
+      "subclasses": [
+        "Warrior of Mercy",
+        "Warrior of Shadow",
+        "Warrior of the Elements",
+        "Warrior of the Open Hand"
+      ]
+    },
+    {
+      "key": "paladino",
+      "label": "Paladino",
+      "hitDie": 10,
+      "saves": [
+        "sab",
+        "car"
+      ],
+      "spellAbility": "car",
+      "caster": "half",
+      "subclasses": [
+        "Oath of Devotion",
+        "Oath of Glory",
+        "Oath of Ancients",
+        "Oath of Vengeance"
+      ]
+    },
+    {
+      "key": "patrulheiro",
+      "label": "Patrulheiro",
+      "hitDie": 10,
+      "saves": [
+        "for",
+        "des"
+      ],
+      "spellAbility": "sab",
+      "caster": "half",
+      "subclasses": [
+        "Beast Master",
+        "Fey Wanderer",
+        "Gloom Stalker",
+        "Hunter"
+      ]
+    }
+  ]
+}
