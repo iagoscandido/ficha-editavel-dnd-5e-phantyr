@@ -3,6 +3,10 @@ import assert from 'node:assert/strict';
 import * as rules from '../js/rules.js';
 import { calc } from '../js/calc.js';
 import { state as stateModule } from '../js/state.js';
+import { classes } from '../js/classes-store.js';
+import { loadRealCatalog } from './helpers/catalog.mjs';
+
+loadRealCatalog();
 
 function makeState(patch = {}) {
   const state = stateModule.createDefaultState();
@@ -54,7 +58,8 @@ test('18 perícias da revisão 2024 com atributos corretos', () => {
 });
 
 test('12 classes com salvaguardas, dado de vida e conjuração', () => {
-  assert.equal(rules.CLASSES.length, 12);
+  const todas = classes.all();
+  assert.equal(todas.length, 12);
   const expected = {
     barbaro: { hitDie: 12, saves: 'for,con', ability: null, caster: null },
     bardo: { hitDie: 8, saves: 'des,car', ability: 'car', caster: 'full' },
@@ -69,7 +74,7 @@ test('12 classes com salvaguardas, dado de vida e conjuração', () => {
     paladino: { hitDie: 10, saves: 'sab,car', ability: 'car', caster: 'half' },
     patrulheiro: { hitDie: 10, saves: 'for,des', ability: 'sab', caster: 'half' }
   };
-  for (const cls of rules.CLASSES) {
+  for (const cls of todas) {
     const want = expected[cls.key];
     assert.ok(want, `classe desconhecida: ${cls.key}`);
     assert.equal(cls.hitDie, want.hitDie, cls.key);
