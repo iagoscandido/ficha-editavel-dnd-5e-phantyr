@@ -2,6 +2,7 @@
  * Cálculos derivados da ficha. Funções puras, sem DOM.
  */
 import * as rules from './rules.js';
+import { classes } from './classes-store.js';
 
 function toNumber(value, fallback) {
   if (value === '' || value === null || value === undefined) return fallback;
@@ -27,7 +28,7 @@ function proficiencyBonus(level) {
 }
 
 function classOf(state) {
-  return rules.CLASS_BY_KEY[state.identity.classe] || null;
+  return classes.byKey(state.identity.classe);
 }
 
 function halfCasterLevel(level) {
@@ -37,7 +38,7 @@ function halfCasterLevel(level) {
 // Retorna 9 posições (círculos 1..9). Bruxo usa o círculo da Magia de Pacto.
 function spellSlotsFor(classKey, level) {
   var slots = [0, 0, 0, 0, 0, 0, 0, 0, 0];
-  var cls = rules.CLASS_BY_KEY[classKey];
+  var cls = classes.byKey(classKey);
   var safeLevel = clamp(Math.round(toNumber(level, 1)), 1, 20);
 
   if (!cls || !cls.caster) return slots;
