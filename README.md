@@ -33,7 +33,7 @@ Os arquivos em `js/data/` são snapshots locais do System Reference Document 5.2
 
 Classes e subclasses ficam em JSON em `js/data/classes/`: o `manifest.json` lista os pacotes e cada pacote traz as classes com mecânica (dado de vida, salvaguardas, conjuração) e os nomes das subclasses. Os nomes das 48 subclasses do Player's Handbook (2024) são uma lista manual (sem descrições nem características) e não fazem parte do SRD 5.2.
 
-Para adicionar classe ou subclasse, edite o JSON do pacote (ou crie um pacote novo e o registre no `manifest.json`) — não é preciso tocar em JavaScript. O validador em `js/classes-contract.js` descarta entrada inválida e o motivo aparece em `classes.errors` (a interface avisa no toast); as regras do contrato (tabela campo a campo e mensagens do validador) estão em `rules/contratos.md`.
+Para adicionar classe ou subclasse, edite o JSON do pacote (ou crie um pacote novo e o registre no `manifest.json`) — não é preciso tocar em JavaScript. O validador em `js/classes-contract.js` descarta entrada inválida e registra o motivo no catálogo (`errors`, usado pelos testes e pela verificação); a interface só avisa quando o manifesto não carrega; as regras do contrato (tabela campo a campo e mensagens do validador) estão em `rules/contratos.md`.
 
 A conversão fica em `js/units.js` e usa a aproximação de D&D: 5 pés = 1,5 m e 1 milha = 1,5 km, com vírgula decimal.
 
@@ -79,6 +79,7 @@ js/rules.js           dados das regras 2024
 js/calc.js            cálculos puros
 js/state.js           estado padrão, normalização, localStorage e JSON
 js/units.js           conversões de pés/milhas para metros/quilômetros
+js/text.js             normalize compartilhado pelos catálogos
 js/data/magias-srd-2024.js  snapshot das magias do SRD 2024 (gerado)
 js/spells-catalog.js  busca e formatação do catálogo de magias
 js/data/armas-srd-2024.js   snapshot das armas do SRD 2024 (gerado)
@@ -91,7 +92,7 @@ js/data/classes/srd-2024.json  as 12 classes (mecânica) e as 48 subclasses do P
 js/classes-contract.js contrato de validação de uma classe
 js/classes-catalog.js  valida pacote e monta o catálogo consultável
 js/classes-loader.js   baixa o manifesto e os pacotes por HTTP
-js/classes-store.js    catálogo em uso pela aplicação (byKey, forClass, hasSubclass)
+js/classes-store.js    catálogo em uso pela aplicação (all, byKey, forClass, CUSTOM_VALUE)
 js/ui.js              renderização das listas, selects, abas, toast
 js/app.js             eventos, formulário e fluxo da interface
 js/pdf/draw.js        paleta, fontes, sanitização WinAnsi e quebra de texto

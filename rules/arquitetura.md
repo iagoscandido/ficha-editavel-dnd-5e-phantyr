@@ -13,6 +13,7 @@ js/rules.js           tabelas das regras 2024
 js/calc.js            cálculos puros
 js/state.js           estado padrão, normalização, localStorage e JSON
 js/units.js           conversões puras de distância (pés/milhas → metros/quilômetros)
+js/text.js             normalize compartilhado pelos catálogos (comparação sem acento/caixa)
 js/data/magias-srd-2024.js  snapshot gerado das 339 magias do SRD 2024 (módulo ES, não JSON)
 js/spells-catalog.js  busca/consulta pura no catálogo (byName, byLevel, search, components, metricRange, metricArea)
 js/data/armas-srd-2024.js   snapshot gerado das 38 armas do SRD 2024 (módulo ES, não JSON)
@@ -25,7 +26,7 @@ js/data/classes/srd-2024.json    as 12 classes com mecânica e as 48 subclasses 
 js/classes-contract.js contrato de uma classe: validateClassEntry (puro)
 js/classes-catalog.js  validateClassPack + createCatalog (puros)
 js/classes-loader.js   loadClassesCatalog(root): fetch do manifesto e dos pacotes
-js/classes-store.js    catálogo em uso (setCatalog/getCatalog + consultas)
+js/classes-store.js    catálogo em uso pela aplicação (setCatalog + consultas; erros de validação ficam no catálogo, não no store)
 js/ui.js              renderização das listas/selects/abas e atualização dos valores derivados
 js/app.js             eventos, formulário, presets de classe e fluxo da interface
 js/pdf/draw.js        constantes A4, paleta, sanitização WinAnsi e quebra de texto

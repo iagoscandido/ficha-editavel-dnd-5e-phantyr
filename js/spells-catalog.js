@@ -4,17 +4,10 @@
  */
 import { units } from './units.js';
 import { SRD_SPELLS, SRD_SPELLS_META } from './data/magias-srd-2024.js';
+import { normalize } from './text.js';
 
 var SPELLS = Array.isArray(SRD_SPELLS) ? SRD_SPELLS : [];
 var META = SRD_SPELLS_META || null;
-
-function normalize(text) {
-  return String(text === null || text === undefined ? '' : text)
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .toLowerCase()
-    .trim();
-}
 
 function formatLevel(level) {
   return Number(level) === 0 ? 'Truque' : ordinal(Number(level)) + ' círculo';

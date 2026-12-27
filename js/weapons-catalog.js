@@ -4,17 +4,10 @@
  */
 import { units } from './units.js';
 import { SRD_WEAPONS, SRD_WEAPONS_META } from './data/armas-srd-2024.js';
+import { normalize } from './text.js';
 
 var WEAPONS = Array.isArray(SRD_WEAPONS) ? SRD_WEAPONS : [];
 var META = SRD_WEAPONS_META || null;
-
-function normalize(text) {
-  return String(text === null || text === undefined ? '' : text)
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .toLowerCase()
-    .trim();
-}
 
 function byName(name) {
   var target = normalize(name);

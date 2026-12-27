@@ -14,7 +14,7 @@ O manifesto só é lido; seu formato **não** é validado em runtime. Um manifes
 | `packs` | lista | array de objetos | ver abaixo | ausente ou vazio ⇒ catálogo vazio, sem erro |
 | `packs[].id` | texto | slug minúsculo | `"srd-2024"` | usado como prefixo nas mensagens de erro |
 | `packs[].file` | texto | nome de arquivo na mesma pasta | `"srd-2024.json"` | caminho montado como `<raiz>/<file>` |
-| `packs[].meta` | objeto | livre | `{ "source": "...", "license": "..." }` | não validado; vai para `catalog.meta` |
+| `packs[].meta` | objeto | livre | `{ "source": "...", "license": "..." }` | não validado; fica no catálogo (não é exposto pelo store) |
 
 ## Pacote (`js/data/classes/*.json`)
 
