@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Ficha de personagem editável de D&D 5ª edição (2024) com exportação em PDF editável.">
+  <title>Ficha de Personagem · D&D 5e (2024)</title>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+</head>
+<body>
+  <div class="app">
+    <header class="app-header">
+      <div class="brand">
+        <p class="brand__eyebrow">D&amp;D 5ª edição · 2024</p>
+        <h1 class="brand__title">Ficha de Personagem</h1>
+      </div>
+      <div class="header-summary" aria-live="polite">
+        <span class="header-summary__name" data-output="summary-name">Sem nome</span>
+        <span class="header-summary__meta" data-output="summary-meta">Escolha classe e nível</span>
+      </div>
+      <div class="header-actions">
+        <div class="dropdown">
+          <button type="button" class="btn btn--primary" id="btn-pdf" aria-haspopup="true" aria-expanded="false" aria-controls="pdf-menu">Baixar PDF ▾</button>
+          <div class="dropdown__menu" id="pdf-menu" hidden>
+            <button type="button" data-pdf-scope="full">PDF completo (todas as abas)</button>
+            <button type="button" data-pdf-scope="current">PDF somente desta aba</button>
+          </div>
+        </div>
+        <button type="button" class="btn" id="btn-export">Exportar JSON</button>
+        <label class="btn" for="import-file">Importar JSON</label>
+        <input type="file" id="import-file" class="visually-hidden" accept="application/json,.json">
+        <button type="button" class="btn btn--danger" id="btn-new">Nova ficha</button>
+      </div>
+    </header>
+
+    <nav class="tabs" role="tablist" aria-label="Seções da ficha">
+      <button type="button" class="tab" role="tab" id="tab-identidade" aria-controls="panel-identidade" aria-selected="true">Identidade</button>
+      <button type="button" class="tab" role="tab" id="tab-atributos" aria-controls="panel-atributos" aria-selected="false" tabindex="-1">Atributos</button>
+      <button type="button" class="tab" role="tab" id="tab-pericias" aria-controls="panel-pericias" aria-selected="false" tabindex="-1">Perícias</button>
+      <button type="button" class="tab" role="tab" id="tab-magias" aria-controls="panel-magias" aria-selected="false" tabindex="-1">Magias</button>
+      <button type="button" class="tab" role="tab" id="tab-ataques" aria-controls="panel-ataques" aria-selected="false" tabindex="-1">Ataques</button>
+      <button type="button" class="tab" role="tab" id="tab-caracteristicas" aria-controls="panel-caracteristicas" aria-selected="false" tabindex="-1">Características</button>
+      <button type="button" class="tab" role="tab" id="tab-inventario" aria-controls="panel-inventario" aria-selected="false" tabindex="-1">Inventário</button>
+      <button type="button" class="tab" role="tab" id="tab-anotacoes" aria-controls="panel-anotacoes" aria-selected="false" tabindex="-1">Anotações</button>
+    </nav>
+
+    <main class="tab-panels">
+      <!-- Identidade -->
+      <section class="panel" id="panel-identidade" role="tabpanel" aria-labelledby="tab-identidade" tabindex="0">
+        <div class="card">
+          <h2 class="card__title">Identidade</h2>
+          <div class="grid identity-grid">
+            <div class="field span-2">
+              <label for="f-nome">Nome do personagem</label>
+              <input id="f-nome" class="input" type="text" data-path="identity.nome" autocomplete="off" placeholder="Quem é seu herói?">
+            </div>
+            <div class="field">
+              <label for="f-classe">Classe</label>
+              <select id="f-classe" class="select" data-path="identity.classe" data-options="classes"></select>
+            </div>
+            <div class="field">
+              <label for="f-nivel">Nível</label>
+              <input id="f-nivel" class="input input--number" type="number" min="1" max="20" step="1" data-path="identity.nivel" data-number>
+            </div>
+            <div class="field">
+              <label for="f-subclasse">Subclasse</label>
+              <input id="f-subclasse" class="input" type="text" data-path="identity.subclasse" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="f-especie">Espécie</label>
+              <input id="f-especie" class="input" type="text" data-path="identity.especie" autocomplete="off" placeholder="Ex.: Anão, Elfa, Humano">
+            </div>
+            <div class="field">
+              <label for="f-linhagem">Linhagem / Legado</label>
+              <input id="f-linhagem" class="input" type="text" data-path="identity.linhagem" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="f-antecedente">Antecedente</label>
+              <input id="f-antecedente" class="input" type="text" data-path="identity.antecedente" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="f-alinhamento">Alinhamento</label>
+              <select id="f-alinhamento" class="select" data-path="identity.alinhamento" data-options="alignments"></select>
+            </div>
+            <div class="field">
+              <label for="f-tamanho">Tamanho</label>
+              <select id="f-tamanho" class="select" data-path="identity.tamanho" data-options="sizes"></select>
+            </div>
+            <div class="field">
+              <label for="f-deslocamento">Deslocamento</label>
+              <input id="f-deslocamento" class="input" type="text" data-path="identity.deslocamento" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="f-xp">Experiência (XP)</label>
+              <input id="f-xp" class="input" type="text" inputmode="numeric" data-path="identity.xp" autocomplete="off">
+            </div>
+          </div>
+
+          <div class="summary-strip" aria-label="Resumo da ficha">
+            <div class="summary-stat">
+              <span class="summary-stat__label">Proficiência</span>
+              <span class="summary-stat__value" data-output="proficiency">+2</span>
+            </div>
+            <div class="summary-stat">
+              <span class="summary-stat__label">Iniciativa</span>
+              <span class="summary-stat__value" data-output="initiative">+0</span>
+            </div>
+            <div class="summary-stat">
+              <span class="summary-stat__label">Percepção passiva</span>
+              <span class="summary-stat__value" data-output="passive-perception">10</span>
+            </div>
+            <div class="summary-stat">
+              <span class="summary-stat__label">CD de magia</span>
+              <span class="summary-stat__value" data-output="spell-dc">—</span>
+            </div>
+            <div class="summary-stat">
+              <span class="summary-stat__label">Ataque de magia</span>
+              <span class="summary-stat__value" data-output="spell-attack">—</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Atributos -->
+      <section class="panel" id="panel-atributos" role="tabpanel" aria-labelledby="tab-atributos" tabindex="0" hidden>
+        <div class="section-stack">
+          <div class="card">
+            <h2 class="card__title">Atributos e salvaguardas</h2>
+            <div class="abilities-grid">
+              <div class="ability-card">
+                <span class="ability-card__name">Força</span>
+                <input class="input ability-card__value" type="number" min="1" max="30" data-path="abilities.for" data-number aria-label="Força">
+                <span class="ability-card__mod-label">Modificador</span>
+                <span class="ability-card__mod" data-output="mod-for">+0</span>
+                <label class="ability-card__save"><input type="checkbox" class="checkbox" data-path="saves.prof.for"> Salvaguarda <span class="output" data-output="save-for">+0</span></label>
+              </div>
+              <div class="ability-card">
+                <span class="ability-card__name">Destreza</span>
+                <input class="input ability-card__value" type="number" min="1" max="30" data-path="abilities.des" data-number aria-label="Destreza">
+                <span class="ability-card__mod-label">Modificador</span>
+                <span class="ability-card__mod" data-output="mod-des">+0</span>
+                <label class="ability-card__save"><input type="checkbox" class="checkbox" data-path="saves.prof.des"> Salvaguarda <span class="output" data-output="save-des">+0</span></label>
+              </div>
+              <div class="ability-card">
+                <span class="ability-card__name">Constituição</span>
+                <input class="input ability-card__value" type="number" min="1" max="30" data-path="abilities.con" data-number aria-label="Constituição">
+                <span class="ability-card__mod-label">Modificador</span>
+                <span class="ability-card__mod" data-output="mod-con">+0</span>
+                <label class="ability-card__save"><input type="checkbox" class="checkbox" data-path="saves.prof.con"> Salvaguarda <span class="output" data-output="save-con">+0</span></label>
+              </div>
+              <div class="ability-card">
+                <span class="ability-card__name">Inteligência</span>
+                <input class="input ability-card__value" type="number" min="1" max="30" data-path="abilities.int" data-number aria-label="Inteligência">
+                <span class="ability-card__mod-label">Modificador</span>
+                <span class="ability-card__mod" data-output="mod-int">+0</span>
+                <label class="ability-card__save"><input type="checkbox" class="checkbox" data-path="saves.prof.int"> Salvaguarda <span class="output" data-output="save-int">+0</span></label>
+              </div>
+              <div class="ability-card">
+                <span class="ability-card__name">Sabedoria</span>
+                <input class="input ability-card__value" type="number" min="1" max="30" data-path="abilities.sab" data-number aria-label="Sabedoria">
+                <span class="ability-card__mod-label">Modificador</span>
+                <span class="ability-card__mod" data-output="mod-sab">+0</span>
+                <label class="ability-card__save"><input type="checkbox" class="checkbox" data-path="saves.prof.sab"> Salvaguarda <span class="output" data-output="save-sab">+0</span></label>
+              </div>
+              <div class="ability-card">
+                <span class="ability-card__name">Carisma</span>
+                <input class="input ability-card__value" type="number" min="1" max="30" data-path="abilities.car" data-number aria-label="Carisma">
+                <span class="ability-card__mod-label">Modificador</span>
+                <span class="ability-card__mod" data-output="mod-car">+0</span>
+                <label class="ability-card__save"><input type="checkbox" class="checkbox" data-path="saves.prof.car"> Salvaguarda <span class="output" data-output="save-car">+0</span></label>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2 class="card__title">Combate e pontos de vida</h2>
+            <div class="combat-grid">
+              <div class="stat-box">
+                <label class="field-label" for="f-ac">Classe de Armadura</label>
+                <div class="inline-calc">
+                  <input id="f-ac" class="input input--number stat-box__big" type="number" min="0" data-path="combat.ac" data-number placeholder="10">
+                  <button type="button" class="btn btn--small" id="btn-ac-suggest" title="Preencher com 10 + modificador de Destreza">10+DES</button>
+                </div>
+                <span class="stat-box__hint" data-output="ac-hint">Sugestão: 10</span>
+              </div>
+              <div class="stat-box">
+                <label class="field-label" for="f-pv-atual">Pontos de vida atuais</label>
+                <input id="f-pv-atual" class="input input--number stat-box__big" type="number" data-path="combat.pvAtual" data-number placeholder="0">
+                <span class="stat-box__hint" data-output="hp-current-hint">Máximo: 0</span>
+              </div>
+              <div class="stat-box">
+                <label class="field-label" for="f-pv-max">Pontos de vida máximos</label>
+                <div class="inline-calc">
+                  <input id="f-pv-max" class="input input--number stat-box__big" type="number" min="0" data-path="combat.pvMaxManual" data-number>
+                  <button type="button" class="btn btn--small" id="btn-hp-average" title="Limpar o valor manual e usar a média calculada">média</button>
+                </div>
+                <span class="stat-box__hint" data-output="hp-max-hint">Automático (média): 0</span>
+              </div>
+              <div class="stat-box">
+                <label class="field-label" for="f-pv-temp">Pontos de vida temporários</label>
+                <input id="f-pv-temp" class="input input--number stat-box__big" type="number" min="0" data-path="combat.pvTemp" data-number>
+                <span class="stat-box__hint">Não se somam aos PV atuais</span>
+              </div>
+              <div class="stat-box">
+                <label class="field-label" for="f-iniciativa-extra">Iniciativa (bônus extra)</label>
+                <div class="stat-box__row">
+                  <input id="f-iniciativa-extra" class="input input--number" type="number" data-path="combat.iniciativaExtra" data-number>
+                  <span class="output" data-output="initiative">+0</span>
+                </div>
+                <span class="stat-box__hint">Mod. de Destreza + extra</span>
+              </div>
+              <div class="stat-box">
+                <label class="field-label" for="f-dv-gastos">Dados de vida gastos</label>
+                <div class="stat-box__row">
+                  <input id="f-dv-gastos" class="input input--number" type="number" min="0" data-path="combat.dadosVidaGastos" data-number>
+                  <span class="stat-box__suffix" data-output="hit-dice">d8 · 1/1</span>
+                </div>
+                <span class="stat-box__hint" data-output="hit-dice-hint">Total igual ao nível</span>
+              </div>
+              <div class="stat-box">
+                <label class="field-label" for="f-exaustao">Exaustão</label>
+                <div class="stat-box__row">
+                  <input id="f-exaustao" class="input input--number" type="number" min="0" max="6" data-path="combat.exaustao" data-number>
+                  <span class="stat-box__suffix">níveis (0–6)</span>
+                </div>
+                <span class="stat-box__hint" data-output="exhaustion-hint">Sem penalidades</span>
+              </div>
+              <div class="stat-box">
+                <label class="field-label" for="f-inspiracao">Inspiração heroica</label>
+                <div class="stat-box__row">
+                  <input id="f-inspiracao" type="checkbox" class="checkbox" data-path="combat.inspiracao">
+                  <span class="stat-box__suffix" data-output="inspiration-hint">Não ativa</span>
+                </div>
+                <span class="stat-box__hint">Marque quando o personagem a tiver</span>
+              </div>
+            </div>
+
+            <div class="grid grid--2 mt-4">
+              <div class="stat-box">
+                <span class="field-label">Salvaguardas contra morte</span>
+                <div class="pips" role="group" aria-label="Salvaguardas contra morte bem-sucedidas">
+                  <span class="stat-box__suffix">Sucessos</span>
+                  <label class="pip"><input type="checkbox" data-death="sucessos" data-index="0"> 1</label>
+                  <label class="pip"><input type="checkbox" data-death="sucessos" data-index="1"> 2</label>
+                  <label class="pip"><input type="checkbox" data-death="sucessos" data-index="2"> 3</label>
+                </div>
+                <div class="pips" role="group" aria-label="Salvaguardas contra morte falhas">
+                  <span class="stat-box__suffix">Falhas</span>
+                  <label class="pip"><input type="checkbox" data-death="falhas" data-index="0"> 1</label>
+                  <label class="pip"><input type="checkbox" data-death="falhas" data-index="1"> 2</label>
+                  <label class="pip"><input type="checkbox" data-death="falhas" data-index="2"> 3</label>
+                </div>
+              </div>
+              <div class="field">
+                <label for="f-condicoes">Condições e efeitos ativos</label>
+                <textarea id="f-condicoes" class="textarea" data-path="combat.condicoes" placeholder="Ex.: Envenenado, Caído, Abençoado..."></textarea>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Perícias -->
+      <section class="panel" id="panel-pericias" role="tabpanel" aria-labelledby="tab-pericias" tabindex="0" hidden>
+        <div class="card">
+          <h2 class="card__title">Perícias</h2>
+          <div class="skills-table">
+            <div class="skills-row skills-row--head">
+              <span>Perícia</span>
+              <span class="skills-row__ability">Atributo</span>
+              <span class="skills-row__check">Proficiência</span>
+              <span class="skills-row__check">Especialização</span>
+              <span class="skills-row__ability">Bônus</span>
+            </div>
+            <div class="skills-list" id="skills-list"></div>
+          </div>
+          <p class="card__hint">Proficiência soma o bônus de proficiência; especialização dobra esse bônus e exige proficiência.</p>
+          <div class="summary-strip">
+            <div class="summary-stat">
+              <span class="summary-stat__label">Percepção passiva</span>
+              <span class="summary-stat__value" data-output="passive-perception">10</span>
+            </div>
+            <div class="summary-stat">
+              <span class="summary-stat__label">Perícias treinadas</span>
+              <span class="summary-stat__value" data-output="trained-skills">0</span>
+            </div>
+            <div class="summary-stat">
+              <span class="summary-stat__label">Especializações</span>
+              <span class="summary-stat__value" data-output="expert-skills">0</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Magias -->
+      <section class="panel" id="panel-magias" role="tabpanel" aria-labelledby="tab-magias" tabindex="0" hidden>
+        <div class="section-stack">
+          <div class="card">
+            <h2 class="card__title">Conjuração</h2>
+            <div class="spells-top">
+              <div class="field">
+                <label for="f-spell-ability">Habilidade de conjuração</label>
+                <select id="f-spell-ability" class="select" data-path="spells.habilidade" data-options="abilities"></select>
+              </div>
+              <div class="field">
+                <span class="field-label">CD para evitar magias</span>
+                <span class="output stat-box__big" data-output="spell-dc">—</span>
+              </div>
+              <div class="field">
+                <span class="field-label">Bônus de ataque de magia</span>
+                <span class="output stat-box__big" data-output="spell-attack">—</span>
+              </div>
+              <div class="field">
+                <label for="f-cd-manual">CD manual (opcional)</label>
+                <input id="f-cd-manual" class="input input--number" type="number" data-path="spells.cdManual" data-number placeholder="automático">
+              </div>
+            </div>
+            <p class="card__hint" data-output="pact-hint">A habilidade vem da classe; troque se for multiclasse. A CD manual vazia usa 8 + proficiência + modificador.</p>
+          </div>
+
+          <div class="card">
+            <h2 class="card__title">Truques</h2>
+            <div class="dynamic-list" id="truques-list"></div>
+            <div class="list-actions">
+              <button type="button" class="btn btn--small" id="add-truque">+ Adicionar truque</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2 class="card__title">Espaços e magias por círculo</h2>
+            <div class="list-actions list-actions--inline">
+              <button type="button" class="btn btn--small" id="btn-recalc-slots" title="Preencher os espaços máximos pela classe e nível atuais, zerando os gastos">Recalcular espaços pela classe</button>
+              <span class="spell-slots-note">Truques não gastam espaços. Bruxo usa a Magia de Pacto (um círculo só).</span>
+            </div>
+            <div class="spell-circles" id="spell-circles"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Ataques -->
+      <section class="panel" id="panel-ataques" role="tabpanel" aria-labelledby="tab-ataques" tabindex="0" hidden>
+        <div class="card">
+          <h2 class="card__title">Ataques e maestria de armas</h2>
+          <div class="dynamic-list" id="attacks-list"></div>
+          <div class="list-actions">
+            <button type="button" class="btn btn--small" id="add-attack">+ Adicionar ataque</button>
+          </div>
+          <p class="card__hint">Bônus de ataque e dano são texto livre (ex.: +5, 1d8+3). Maestria aceita propriedades como Topple, Vex, Sap, Nick, Cleave, Push, Slow e Graze.</p>
+        </div>
+      </section>
+
+      <!-- Características -->
+      <section class="panel" id="panel-caracteristicas" role="tabpanel" aria-labelledby="tab-caracteristicas" tabindex="0" hidden>
+        <div class="section-stack">
+          <div class="card">
+            <h2 class="card__title">Personalidade</h2>
+            <div class="grid grid--2">
+              <div class="field">
+                <label for="f-tracos">Traços de personalidade</label>
+                <textarea id="f-tracos" class="textarea" data-path="personality.tracos"></textarea>
+              </div>
+              <div class="field">
+                <label for="f-ideais">Ideais</label>
+                <textarea id="f-ideais" class="textarea" data-path="personality.ideais"></textarea>
+              </div>
+              <div class="field">
+                <label for="f-vinculos">Vínculos</label>
+                <textarea id="f-vinculos" class="textarea" data-path="personality.vinculos"></textarea>
+              </div>
+              <div class="field">
+                <label for="f-defeitos">Defeitos</label>
+                <textarea id="f-defeitos" class="textarea" data-path="personality.defeitos"></textarea>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2 class="card__title">Características e talentos</h2>
+            <div class="dynamic-list" id="features-list"></div>
+            <div class="list-actions">
+              <button type="button" class="btn btn--small" id="add-feature">+ Adicionar característica ou talento</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Inventário -->
+      <section class="panel" id="panel-inventario" role="tabpanel" aria-labelledby="tab-inventario" tabindex="0" hidden>
+        <div class="section-stack">
+          <div class="card">
+            <h2 class="card__title">Equipamento</h2>
+            <div class="dynamic-list" id="inventory-list"></div>
+            <div class="list-actions">
+              <button type="button" class="btn btn--small" id="add-inventory">+ Adicionar item</button>
+            </div>
+            <div class="inventory-summary">
+              <div class="summary-stat">
+                <span class="summary-stat__label">Peso atual</span>
+                <span class="summary-stat__value" data-output="weight-current">0 lb</span>
+              </div>
+              <div class="summary-stat">
+                <span class="summary-stat__label">Capacidade de carga</span>
+                <span class="summary-stat__value" data-output="weight-capacity">150 lb</span>
+              </div>
+              <div class="summary-stat">
+                <span class="summary-stat__label">Peso</span>
+                <span class="stat-box__suffix" data-output="weight-status">Normal</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2 class="card__title">Moedas</h2>
+            <div class="coins">
+              <label class="coin-field"><span>PC · cobre</span><input class="input input--number" type="number" min="0" data-path="coins.pc" data-number></label>
+              <label class="coin-field"><span>PP · prata</span><input class="input input--number" type="number" min="0" data-path="coins.pp" data-number></label>
+              <label class="coin-field"><span>PE · electro</span><input class="input input--number" type="number" min="0" data-path="coins.pe" data-number></label>
+              <label class="coin-field"><span>PO · ouro</span><input class="input input--number" type="number" min="0" data-path="coins.po" data-number></label>
+              <label class="coin-field"><span>PL · platina</span><input class="input input--number" type="number" min="0" data-path="coins.pl" data-number></label>
+            </div>
+            <p class="card__hint">50 moedas equivalem a 1 lb e entram no peso atual. Capacidade = Força × 15 lb.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Anotações -->
+      <section class="panel" id="panel-anotacoes" role="tabpanel" aria-labelledby="tab-anotacoes" tabindex="0" hidden>
+        <div class="card">
+          <h2 class="card__title">Aparência, história e notas</h2>
+          <div class="grid grid--2">
+            <div class="field">
+              <label for="f-aparencia">Aparência</label>
+              <textarea id="f-aparencia" class="textarea" data-path="notes.aparencia"></textarea>
+            </div>
+            <div class="field">
+              <label for="f-historia">História</label>
+              <textarea id="f-historia" class="textarea" data-path="notes.historia"></textarea>
+            </div>
+            <div class="field">
+              <label for="f-aliados">Aliados e organizações</label>
+              <textarea id="f-aliados" class="textarea" data-path="notes.aliados"></textarea>
+            </div>
+            <div class="field">
+              <label for="f-anotacoes">Anotações gerais</label>
+              <textarea id="f-anotacoes" class="textarea" data-path="notes.anotacoes"></textarea>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <span class="save-status" id="save-status" role="status" data-state="saved">Tudo salvo</span>
+      <span>Os dados ficam salvos apenas neste navegador. Exporte o JSON para backup.</span>
+      <span>Regras: SRD 5.2 (CC-BY-4.0) · PDF gerado com pdf-lib (MIT)</span>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="vendor/pdf-lib.min.js"></script>
+  <script src="js/rules.js"></script>
+  <script src="js/calc.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/pdf/draw.js"></script>
+  <script src="js/pdf/compose.js"></script>
+  <script src="js/pdf/sections.js"></script>
+  <script src="js/pdf/export.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
