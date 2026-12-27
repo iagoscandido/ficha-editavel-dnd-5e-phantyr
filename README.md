@@ -12,6 +12,19 @@ Abra `index.html` diretamente no navegador (funciona via `file://`, sem servidor
 - Cálculos derivados (modificadores, proficiência, salvaguardas, perícias, iniciativa, Percepção Passiva, CD/ataque de magia, PV e carga) são atualizados a cada digitação; os campos calculados que também podem ser sobrescritos (CA, PV máximos, CD de magia) têm valor automático quando deixados em branco.
 - Escolher a classe aplica o preset 2024 (salvaguardas, dado de vida, atributo de conjuração e espaços de magia). Trocar o nível recalcula os espaços preservando os gastos. Bruxo usa Magia de Pacto; conjuradores parciais arredondam para cima.
 - Os dados ficam um único personagem no `localStorage` do navegador (`ficha-dnd-5e:v1`, schema 1). **Exportar JSON** gera um backup e **Importar JSON** restaura a ficha. **Nova ficha** limpa os dados após confirmação.
+- Na aba Magias, cada campo sugere as magias do SRD 2024 daquele círculo (catálogo local, funciona offline) e mostra os detalhes da magia escolhida; digitar um nome livre continua funcionando. O estado guarda só o nome.
+
+## Catálogo de magias (SRD 2024 / Open5e)
+
+O arquivo `js/data/magias-srd-2024.js` é um snapshot com as 339 magias do System Reference Document 5.2 (D&D 2024), obtido da API [Open5e](https://open5e.com) v2 (`document__key__in=srd-2024`) e distribuído sob CC-BY 4.0. O conteúdo das magias fica no idioma original (inglês); os rótulos da ficha ficam em pt-BR.
+
+Para regenerar o snapshot (Node 18+, sem dependências):
+
+```sh
+node scripts/gerar-magias-srd.mjs
+```
+
+O arquivo gerado é um script clássico que registra os dados em `window.Ficha`, porque `fetch` de arquivos locais não funciona via `file://`.
 
 ## PDF editável
 
@@ -44,6 +57,8 @@ css/                  tokens (pergaminho), base e layout responsivo
 js/rules.js           dados das regras 2024
 js/calc.js            cálculos puros
 js/state.js           estado padrão, normalização, localStorage e JSON
+js/data/magias-srd-2024.js  snapshot das magias do SRD 2024 (gerado)
+js/spells-catalog.js  busca e formatação do catálogo de magias
 js/ui.js              renderização das listas, selects, abas, toast
 js/app.js             eventos, formulário e fluxo da interface
 js/pdf/draw.js        paleta, fontes, sanitização WinAnsi e quebra de texto
@@ -51,7 +66,8 @@ js/pdf/compose.js     fluxo de blocos com paginação automática
 js/pdf/sections.js    blocos de cada aba (campos, tabelas, caixas)
 js/pdf/export.js      criação do PDF com pdf-lib, cabeçalho/rodapé e download
 vendor/pdf-lib.min.js pdf-lib 1.17.1 (MIT)
-tests/                testes de regras, cálculo e estado
+scripts/gerar-magias-srd.mjs  gera o snapshot de magias a partir da API Open5e
+tests/                testes de regras, cálculo, estado e catálogo de magias
 AGENTS.md             sinopse das regras para agentes de IA
 rules/                detalhes sob demanda para agentes (arquitetura, código, testes, git)
 .github/pull_request_template.md  template de descrição de PR
@@ -66,6 +82,6 @@ Leia `AGENTS.md` antes de alterar o projeto; os detalhes por tema ficam em `rule
 ## Créditos
 
 - Criador do projeto: Iago da Silva Cândido ([GitHub](https://github.com/iagoscandido) · [LinkedIn](https://www.linkedin.com/in/iago-da-silva-candido/) · [iago.scandido3@gmail.com](mailto:iago.scandido3@gmail.com)).
-- Regras: System Reference Document 5.2 (D&D 5e 2024), Creative Commons Attribution 4.0.
+- Regras e catálogo de magias: System Reference Document 5.2 (D&D 5e 2024), © Wizards of the Coast, Creative Commons Attribution 4.0. Catálogo obtido via [Open5e](https://open5e.com).
 - Geração de PDF: [pdf-lib](https://github.com/Hopding/pdf-lib) 1.17.1, licença MIT.
 - D&D e Dungeons & Dragons são marcas da Wizards of the Coast; este projeto é uma ferramenta não oficial de fã.
