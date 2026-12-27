@@ -740,12 +740,14 @@ body {
   color: var(--ink-faint);
 }
 
-.attack-entry {
+.attack-entry,
+.item-entry {
   display: flex;
   flex-direction: column;
 }
 
-.weapon-detail {
+.weapon-detail,
+.item-detail {
   margin: 2px 0 8px var(--space-2);
   padding: var(--space-2) var(--space-3);
   border-left: 2px solid var(--gold-soft);

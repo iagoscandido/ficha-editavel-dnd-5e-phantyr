@@ -131,6 +131,21 @@
     ui.renderWeaponDetail(index, attack.nome);
   }
 
+  function applyItemDefaults(index, name) {
+    var catalog = Ficha.itemsCatalog;
+    var catalogItem = catalog ? catalog.byName(name) : null;
+    if (!catalogItem) {
+      ui.renderItemDetail(index, name);
+      return;
+    }
+    var item = state.inventory[index];
+    item.nome = catalogItem.name;
+    item.peso = catalogItem.weight || 0;
+    item.notas = catalog.notes(catalogItem);
+    ui.syncItemFields(index, item);
+    ui.renderItemDetail(index, item.nome);
+  }
+
   function handleListField(element) {
     var listName = element.dataset.list;
     var index = calc.toNumber(element.dataset.index, 0);
@@ -145,6 +160,8 @@
     state[listName][index][field] = value;
     if (listName === 'attacks' && field === 'nome') {
       applyWeaponDefaults(index, value);
+    } else if (listName === 'inventory' && field === 'nome') {
+      applyItemDefaults(index, value);
     }
   }
 
