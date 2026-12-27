@@ -17,8 +17,9 @@
 ## Pull request
 
 - Envie a branch com `git push -u origin <branch>`.
-- Abra o PR com `gh pr create --base main --head <branch> --title "..." --body "..."`.
-- Corpo do PR em pt-BR, curto: resumo das mudanças e o que foi verificado (testes, browser, PDF).
+- Todo PR segue `.github/pull_request_template.md`: preencha todas as seções e marque apenas o que foi realmente verificado.
+- Abra o PR com `gh pr create --base main --head <branch> --title "..." --body "<corpo no formato do template>"`; para corpos longos, grave o texto em `/tmp/opencode/pr-body.md` e use `--body-file`.
+- Título curto em pt-BR, com prefixo de área quando ajudar; `Closes #N` em "Issues relacionadas" se houver issue.
 - Depois do PR aberto, mantenha a `main` local sincronizada com `origin/main`.
 
 ## O que não fazer

@@ -54,6 +54,7 @@ vendor/pdf-lib.min.js pdf-lib 1.17.1 (MIT)
 tests/                testes de regras, cálculo e estado
 AGENTS.md             sinopse das regras para agentes de IA
 rules/                detalhes sob demanda para agentes (arquitetura, código, testes, git)
+.github/pull_request_template.md  template de descrição de PR
 ```
 
 Scripts são IIFEs clássicos (sem módulos ES) para funcionar em `file://`.
