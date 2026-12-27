@@ -10,6 +10,7 @@
 - `tests/classes-catalog.test.mjs` cobre o contrato de `rules/contratos.md` (slug, `label`, `hitDie` ∈ 6/8/10/12, 2 salvaguardas distintas, coerência `caster`×`spellAbility`, subclasses únicas), o pacote real (12 classes, 48 subclasses), chave duplicada entre pacotes, catálogo vazio e o store.
 - `tests/classes-loader.test.mjs` cobre o loader com `fetch` simulado: manifesto + pacotes, pacote ausente (vira erro no catálogo), manifesto ausente (rejeita), classe inválida descartada e raiz padrão.
 - `tests/helpers/catalog.mjs` lê o manifesto e os pacotes do disco e injeta o catálogo real no store (os testes de cálculo dependem dele).
+- `tests/text.test.mjs` cobre o `normalize` de `js/text.js` (acentos, caixa, pontas, valores ausentes e espaços internos preservados).
 - Cobertura atual: modificadores, bônus de proficiência, 18 perícias, salvaguardas, espaços (pleno, parcial, pacto), iniciativa, Percepção Passiva, CA, PV, carga, normalização/merge do estado, serialização/importação, catálogos de magias, armas e itens e o catálogo JSON de classes/subclasses.
 - Toda mudança em regra, cálculo, normalização, serialização ou PDF precisa de teste novo ou ajustado. Cubra casos de borda (vazio, `null`, texto, nível fora de 1–20, valores negativos).
 - Para PDF, teste o que for puro importando o módulo (por exemplo, `slugify` de `js/pdf/export.js`); a conferência visual fica na verificação manual abaixo.

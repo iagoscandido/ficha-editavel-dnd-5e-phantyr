@@ -13,6 +13,7 @@ js/rules.js           tabelas das regras 2024
 js/calc.js            cálculos puros
 js/state.js           estado padrão, normalização, localStorage e JSON
 js/units.js           conversões puras de distância (pés/milhas → metros/quilômetros)
+js/text.js             normalize compartilhado pelos catálogos (comparação sem acento/caixa)
 js/data/magias-srd-2024.js  snapshot gerado das 339 magias do SRD 2024 (módulo ES, não JSON)
 js/spells-catalog.js  busca/consulta pura no catálogo (byName, byLevel, search, components, metricRange, metricArea)
 js/data/armas-srd-2024.js   snapshot gerado das 38 armas do SRD 2024 (módulo ES, não JSON)

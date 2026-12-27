@@ -79,6 +79,7 @@ js/rules.js           dados das regras 2024
 js/calc.js            cálculos puros
 js/state.js           estado padrão, normalização, localStorage e JSON
 js/units.js           conversões de pés/milhas para metros/quilômetros
+js/text.js             normalize compartilhado pelos catálogos
 js/data/magias-srd-2024.js  snapshot das magias do SRD 2024 (gerado)
 js/spells-catalog.js  busca e formatação do catálogo de magias
 js/data/armas-srd-2024.js   snapshot das armas do SRD 2024 (gerado)
